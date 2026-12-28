@@ -44,8 +44,8 @@ Kiro ISO Builder 26.11 building the standard Kiro ISO (XFCE + Ohmychadwm, linux-
 python3 kiro-iso-builder.py
 ```
 
-The app finds the `kiro-iso` repo automatically when it sits beside this one, at
-`~/kiro-iso`, or `/usr/share/kiro-iso`. Override with `KIRO_ISO_DIR=/path/to/kiro-iso`.
+The app uses the folder you pick on the Pre-flight screen. Until you pick one it looks for the
+`kiro-iso` repo at `~/kiro-iso` and `/usr/share/kiro-iso`. Override with `KIRO_ISO_DIR=/path/to/kiro-iso`.
 If it isn't found, the Pre-flight screen can clone it.
 
 ## Tests

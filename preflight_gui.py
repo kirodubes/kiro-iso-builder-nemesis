@@ -50,6 +50,10 @@ class PreflightScreen:
         folder_row.append(browse_btn)
         folder_card.append(folder_row)
 
+        self.clone_label = Gtk.Label(xalign=0, wrap=True, visible=False)
+        self.clone_label.add_css_class("dim-label")
+        folder_card.append(self.clone_label)
+
         folder_help = Gtk.Label(
             label=_("The clone, the build files (kiro-build) and the finished ISO (kiro-Out) "
                     "all live in this one folder."),
@@ -136,18 +140,15 @@ class PreflightScreen:
         self._update_repo_label()
 
     def _update_repo_label(self):
-        if fn.BUILD_SCRIPTS:
-            self.repo_label.set_text(str(fn.BUILD_SCRIPTS.parent))
-        else:
-            target = fn.saved_repo_path() or fn.default_repo_dir()
-            self.repo_label.set_text(_("Not found; will clone to {path}").format(path=target))
+        self.repo_label.set_text(str(fn.build_base_dir()))
+        self.clone_label.set_visible(not fn.BUILD_SCRIPTS)
+        target = fn.saved_repo_path() or fn.default_repo_dir()
+        self.clone_label.set_text(_("Not found; will clone to {path}").format(path=target))
 
     def _browse_repo(self):
         dialog = Gtk.FileDialog()
         dialog.set_title(_("Choose where {repo} lives (or should be cloned)").format(repo=fn.REPO_NAME))
-        start = fn.saved_repo_path() or fn.default_repo_dir()
-        parent = start.parent if not start.is_dir() else start
-        dialog.set_initial_folder(Gio.File.new_for_path(str(parent)))
+        dialog.set_initial_folder(Gio.File.new_for_path(str(fn.build_base_dir())))
         dialog.select_folder(self.window, None, self._on_repo_chosen)
 
     def _on_repo_chosen(self, dialog, result):

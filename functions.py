@@ -83,12 +83,15 @@ def find_build_scripts():
         candidates += [Path(env) / "build-scripts", Path(env)]
     saved = saved_repo_path()
     if saved:
+        # The picked folder is final: falling back to another clone would silently
+        # build somewhere else. Without a clone there, Pre-flight offers to clone.
         candidates += [saved / "build-scripts", saved]
-    # Deliberately NOT APP_DIR.parent/<repo> (the app's sibling): on the dev box
-    # that's a Kiro-HQ source folder, and the builder must never adopt, build in,
-    # or move it. Default to ~/<repo> — a dedicated clone location outside HQ.
-    candidates.append(Path.home() / REPO_NAME / "build-scripts")
-    candidates.append(Path("/usr/share") / REPO_NAME / "build-scripts")
+    else:
+        # Deliberately NOT APP_DIR.parent/<repo> (the app's sibling): on the dev box
+        # that's a Kiro-HQ source folder, and the builder must never adopt, build in,
+        # or move it. Default to ~/<repo> — a dedicated clone location outside HQ.
+        candidates += [Path.home() / REPO_NAME / "build-scripts",
+                       Path("/usr/share") / REPO_NAME / "build-scripts"]
     for c in candidates:
         if (c / "build-the-iso.sh").is_file():
             return c

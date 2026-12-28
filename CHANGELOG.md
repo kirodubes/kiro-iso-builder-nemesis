@@ -7,16 +7,22 @@
 ## 2026.12.28
 
 ### What Changed
+- **The folder you pick on Pre-flight is now the folder KIB uses** (Erik, on riker). Picking a new, empty folder was saved, but when an
+  older clone existed in `~/kiro-iso-next` KIB silently kept using that one: the page showed the old path with green checks and the ISO would
+  have been built next to the old clone. Now KIB only looks in the picked folder and offers to clone there. The page shows the picked
+  folder itself, without `/kiro-iso-next` behind it, and a second line says where the clone will go when there is none yet.
 - **New button on the Done screen: Open in Virtual Machine Tweak Tool** (Erik). It opens the ISO that was just built in Virtual Machine
   Tweak Tool Premium, where the machine stays, gets its own settings and can install itself. The button only shows when that app is
   installed; Test in QEMU and Test in VirtualBox stay as they are.
 
 ### Technical Details
+- `find_build_scripts()` only tries the home and `/usr/share` clones when no folder was picked. `_update_repo_label()` shows
+  `build_base_dir()`; Browse opens there too. No new texts to translate. Two unit tests; the one for this case fails on the old code.
 - Starts `virtual-machine-tweak-tool-premium --install <iso>` (from 26.12-16; an older version just opens). Pressed for real on a virtual
   screen, with the other app closed and with it open already. Translated in all 13 languages.
 
 ### Files Modified
-- `done_gui.py`, `po/`, `locale/`, `CHANGELOG.md`
+- `functions.py`, `preflight_gui.py`, `tests/test_functions.py`, `README.md`, `done_gui.py`, `po/`, `locale/`, `CHANGELOG.md`
 
 ## 2026.11.27
 

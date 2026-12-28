@@ -1,14 +1,49 @@
 """Unit tests for the package logic in functions.py (no pacman, no network, no GUI)."""
 
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import fixture  # noqa: E402
 import functions as fn  # noqa: E402
+
+
+class CloneLocation(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.home = Path(tmp.name)
+        env = {k: v for k, v in os.environ.items() if k != "KIRO_ISO_DIR"}
+        for patch in (mock.patch.object(fn, "CONFIG_DIR", self.home / ".config"),
+                      mock.patch.object(fn, "BUILD_SCRIPTS", None),
+                      mock.patch.object(fn.Path, "home", return_value=self.home),
+                      mock.patch.dict(os.environ, env, clear=True)):
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.default = self._clone(self.home / fn.REPO_NAME)
+
+    def _clone(self, repo):
+        scripts = repo / "build-scripts"
+        scripts.mkdir(parents=True)
+        (scripts / "build-the-iso.sh").touch()
+        return scripts
+
+    def test_default_clone_found_when_nothing_picked(self):
+        self.assertEqual(fn.find_build_scripts(), self.default)
+
+    def test_picked_empty_folder_wins_over_the_default_clone(self):
+        picked = self.home / "kiro-out"
+        picked.mkdir()
+        fn.save_repo_path(fn.resolve_repo_dir(picked))
+        self.assertIsNone(fn.find_build_scripts())
+        self.assertEqual(fn.build_base_dir(), picked)
+        self.assertEqual(self._clone(picked / fn.REPO_NAME), fn.find_build_scripts())
 
 
 class PackageLogic(unittest.TestCase):
