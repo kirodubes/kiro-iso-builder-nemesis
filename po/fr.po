@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-iso-builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 05:36+0100\n"
+"POT-Creation-Date: 2026-12-28 06:33+0100\n"
 "PO-Revision-Date: 2026-11-01 06:14+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -230,7 +230,7 @@ msgstr ""
 msgid "Remove failed (exit {code})"
 msgstr "Échec de la suppression (code de sortie {code})"
 
-#: build_gui.py:333 functions.py:1131 functions.py:1153
+#: build_gui.py:333 functions.py:1154 functions.py:1176
 msgid "Removed"
 msgstr "Supprimé"
 
@@ -265,7 +265,7 @@ msgstr ""
 "Ces réglages sont écrits directement dans build.conf ; l’interface en ligne "
 "de commande utilise le même fichier."
 
-#: configure_gui.py:78 functions.py:990
+#: configure_gui.py:78 functions.py:1013
 msgid "NVIDIA driver"
 msgstr "Pilote NVIDIA"
 
@@ -447,51 +447,55 @@ msgstr[1] ""
 "Profil importé ; {count} paquets seront supprimés. Vérifiez les réglages, "
 "puis cliquez sur Enregistrer et continuer."
 
-#: done_gui.py:82
+#: done_gui.py:85
 msgid "Build complete"
 msgstr "Compilation terminée"
 
-#: done_gui.py:98
+#: done_gui.py:101
 msgid "Open output folder"
 msgstr "Ouvrir le dossier de sortie"
 
-#: done_gui.py:100
+#: done_gui.py:103
 msgid "Test in VirtualBox"
 msgstr "Tester dans VirtualBox"
 
-#: done_gui.py:102
+#: done_gui.py:105
 msgid "Install VirtualBox"
 msgstr "Installer VirtualBox"
 
-#: done_gui.py:104
+#: done_gui.py:107
 msgid "Test in QEMU"
 msgstr "Tester dans QEMU"
 
-#: done_gui.py:106
+#: done_gui.py:109
 msgid "Install QEMU"
 msgstr "Installer QEMU"
 
-#: done_gui.py:108
+#: done_gui.py:112
+msgid "Open in Virtual Machine Tweak Tool"
+msgstr "Ouvrir dans Virtual Machine Tweak Tool"
+
+#: done_gui.py:114
 msgid "Burn to USB"
 msgstr "Écrire sur une clé USB"
 
-#: done_gui.py:110
+#: done_gui.py:116
 msgid "Install USB writer"
 msgstr "Installer le graveur USB"
 
-#: done_gui.py:112
+#: done_gui.py:118
 msgid "Open build log"
 msgstr "Ouvrir le journal de compilation"
 
-#: done_gui.py:114
+#: done_gui.py:120
 msgid "Save build profile…"
 msgstr "Enregistrer le profil de compilation…"
 
-#: done_gui.py:116
+#: done_gui.py:122
 msgid "Build again"
 msgstr "Compiler à nouveau"
 
-#: done_gui.py:131
+#: done_gui.py:138
 msgid ""
 "Note: the test VM only boots the ISO once to check the installer; it cannot "
 "reboot into an installed system. Test a real install on hardware."
@@ -500,41 +504,41 @@ msgstr ""
 "vérifier l’installateur ; elle ne peut pas redémarrer sur un système "
 "installé. Testez une installation réelle sur du matériel."
 
-#: done_gui.py:141
+#: done_gui.py:148
 msgid "Output folder not found yet."
 msgstr "Le dossier de sortie est introuvable pour le moment."
 
-#: done_gui.py:146
+#: done_gui.py:153
 #, python-brace-format
 msgid "No ISO found in {path}"
 msgstr "Aucun fichier ISO trouvé dans {path}"
 
-#: done_gui.py:190
+#: done_gui.py:200
 msgid "VirtualBox (VBoxManage) not installed."
 msgstr "VirtualBox (VBoxManage) n’est pas installé."
 
-#: done_gui.py:193
+#: done_gui.py:203
 msgid "Creating a VirtualBox VM (UEFI + 50 GB disk) and booting the ISO…"
 msgstr ""
 "Création d’une machine virtuelle VirtualBox (UEFI + disque de 50 Go), puis "
 "démarrage de l’ISO…"
 
-#: done_gui.py:220
+#: done_gui.py:230
 msgid "VirtualBox VM started."
 msgstr "Machine virtuelle VirtualBox démarrée."
 
-#: done_gui.py:221
+#: done_gui.py:231
 #, python-brace-format
 msgid "VirtualBox launch failed (exit {code})."
 msgstr "Échec du démarrage de VirtualBox (code de sortie {code})."
 
-#: done_gui.py:225
+#: done_gui.py:235
 msgid "Installing VirtualBox + host DKMS + kernel headers (password required)…"
 msgstr ""
 "Installation de VirtualBox + DKMS hôte + en-têtes du noyau (mot de passe "
 "requis)…"
 
-#: done_gui.py:233
+#: done_gui.py:243
 msgid ""
 "VirtualBox installed. Reboot now (a log-out is not enough) to load the host "
 "kernel modules and join the vboxusers group. Also enable virtualization in "
@@ -547,65 +551,65 @@ msgstr ""
 "de l’UEFI de la carte mère (Intel VT-x ou AMD-V / SVM) ; VirtualBox ne peut "
 "pas exécuter de machines virtuelles sans cela."
 
-#: done_gui.py:241
+#: done_gui.py:251
 #, python-brace-format
 msgid "VirtualBox install failed (exit {code})."
 msgstr "Échec de l’installation de VirtualBox (code de sortie {code})."
 
-#: done_gui.py:252
+#: done_gui.py:262
 msgid "OVMF not found (install edk2-ovmf); booting BIOS instead of UEFI."
 msgstr ""
 "OVMF introuvable (installez edk2-ovmf) ; démarrage avec le BIOS au lieu de "
 "l’UEFI."
 
-#: done_gui.py:265
+#: done_gui.py:279
 msgid "qemu-img not found; the installer will have no disk to install on."
 msgstr ""
 "qemu-img introuvable ; l’installateur n’aura pas de disque où s’installer."
 
-#: done_gui.py:272
+#: done_gui.py:286
 msgid "Creating a fresh 50 GB virtual disk for the installer…"
 msgstr "Création d’un nouveau disque virtuel de 50 Go pour l’installateur…"
 
-#: done_gui.py:276
+#: done_gui.py:290
 #, python-brace-format
 msgid "Failed to create disk: {error}"
 msgstr "Impossible de créer le disque : {error}"
 
-#: done_gui.py:282
+#: done_gui.py:296
 msgid "Installing qemu-desktop (you will be asked for your password)…"
 msgstr "Installation de qemu-desktop (le mot de passe vous sera demandé)…"
 
-#: done_gui.py:290
+#: done_gui.py:304
 msgid "QEMU installed; you can now test in a VM."
 msgstr ""
 "QEMU est installé ; vous pouvez maintenant effectuer un test dans une "
 "machine virtuelle."
 
-#: done_gui.py:295
+#: done_gui.py:309
 #, python-brace-format
 msgid "QEMU install failed (exit {code})."
 msgstr "Échec de l’installation de QEMU (code de sortie {code})."
 
-#: done_gui.py:307
+#: done_gui.py:321
 msgid "Installing mintstick (you will be asked for your password)…"
 msgstr "Installation de mintstick (le mot de passe vous sera demandé)…"
 
-#: done_gui.py:315
+#: done_gui.py:329
 msgid "USB writer installed; you can now burn to USB."
 msgstr ""
 "Le graveur USB est installé ; vous pouvez maintenant écrire sur une clé USB."
 
-#: done_gui.py:320
+#: done_gui.py:334
 #, python-brace-format
 msgid "USB writer install failed (exit {code})."
 msgstr "Échec de l’installation du graveur USB (code de sortie {code})."
 
-#: done_gui.py:328
+#: done_gui.py:342
 msgid "Save build profile"
 msgstr "Enregistrer le profil de compilation"
 
-#: done_gui.py:345
+#: done_gui.py:359
 #, python-brace-format
 msgid "Saved build profile ({count} package removed) → {path}"
 msgid_plural "Saved build profile ({count} packages removed) → {path}"
@@ -712,12 +716,12 @@ msgid_plural "Imported app list; {count} apps marked to add."
 msgstr[0] "Liste importée ; {count} application sélectionnée pour ajout."
 msgstr[1] "Liste importée ; {count} applications sélectionnées pour ajout."
 
-#: functions.py:937
+#: functions.py:960
 #, python-brace-format
 msgid "Estimated ISO size: about {size} GB."
 msgstr "Taille estimée de l'ISO : environ {size} GB."
 
-#: functions.py:938
+#: functions.py:961
 #, python-brace-format
 msgid ""
 "Estimated ISO size: about {size} GB ({saved} GB less than with every package "
@@ -726,82 +730,82 @@ msgstr ""
 "Taille estimée de l'ISO : environ {size} GB ({saved} GB de moins qu'avec "
 "tous les paquets cochés)."
 
-#: functions.py:987
+#: functions.py:1010
 msgid "Editions"
 msgstr "Éditions"
 
-#: functions.py:988
+#: functions.py:1011
 msgid "Default session"
 msgstr "Session par défaut"
 
-#: functions.py:989
+#: functions.py:1012
 msgid "Kernel"
 msgstr "Noyau"
 
-#: functions.py:1131
+#: functions.py:1154
 msgid "Core"
 msgstr "Base"
 
-#: functions.py:1131
+#: functions.py:1154
 msgid "Frozen"
 msgstr "Figés"
 
-#: functions.py:1132
+#: functions.py:1155
 msgid "Comes back"
 msgstr "Reviennent"
 
-#: functions.py:1132
+#: functions.py:1155
 msgid "Pulled in"
 msgstr "Entraînés"
 
-#: functions.py:1133
+#: functions.py:1156
 msgid "Estimated ISO size"
 msgstr "Taille estimée de l'ISO"
 
-#: functions.py:1135
+#: functions.py:1158
 msgid "Search packages or reasons..."
 msgstr "Rechercher des paquets ou des raisons…"
 
-#: functions.py:1141
+#: functions.py:1164
 msgid "Kiro ISO build summary"
 msgstr "Résumé de la build de l’ISO Kiro"
 
-#: functions.py:1142
+#: functions.py:1165
 msgid "What this build puts on the ISO, and why."
 msgstr "Ce que cette build met sur l’ISO, et pourquoi."
 
-#: functions.py:1145
+#: functions.py:1168
 msgid "This build"
 msgstr "Cette build"
 
-#: functions.py:1154
+#: functions.py:1177
 msgid ""
 "You unticked these and nothing else needs them, so they are not on the ISO."
 msgstr ""
 "Vous les avez décochés et rien d’autre n’en a besoin : ils ne sont pas sur "
 "l’ISO."
 
-#: functions.py:1155
+#: functions.py:1178
 msgid "Nothing removed."
 msgstr "Rien de retiré."
 
-#: functions.py:1157
+#: functions.py:1180
 msgid "Comes back anyway"
 msgstr "Reviennent quand même"
 
-#: functions.py:1158
+#: functions.py:1181
 msgid "You unticked these, but they still ship. The reason is on the right."
 msgstr "Vous les avez décochés, mais ils restent. La raison est à droite."
 
-#: functions.py:1159
+#: functions.py:1182
 msgid "Every unticked package is really gone."
 msgstr "Chaque paquet décoché a vraiment disparu."
 
-#: functions.py:1163
+#: functions.py:1186
 msgid "Pulled in by your choices"
 msgstr "Entraînés par vos choix"
 
-#: functions.py:1164
+#: functions.py:1187
 msgid ""
 "Dependencies of your editions, add-ons and optional apps that the core alone "
 "would not bring."
@@ -809,11 +813,11 @@ msgstr ""
 "Dépendances de vos éditions, add-ons et applications optionnelles que la "
 "base seule n’apporterait pas."
 
-#: functions.py:1167
+#: functions.py:1190
 msgid "Frozen, TIER 1"
 msgstr "Figés, TIER 1"
 
-#: functions.py:1168
+#: functions.py:1191
 msgid ""
 "Always ship. Removing any of these breaks the build, the live boot or the "
 "installer."
@@ -821,32 +825,32 @@ msgstr ""
 "Toujours inclus. En retirer un casse la build, le démarrage live ou "
 "l’installateur."
 
-#: functions.py:1171
+#: functions.py:1194
 msgid "Core, TIER 2"
 msgstr "Base, TIER 2"
 
-#: functions.py:1172
+#: functions.py:1195
 msgid "Always ship. The base of every Kiro system."
 msgstr "Toujours inclus. La base de tout système Kiro."
 
-#: functions.py:1174
+#: functions.py:1197
 #, python-brace-format
 msgid "Generated {date} from {source}"
 msgstr "Généré le {date} à partir de {source}"
 
-#: functions.py:1413
+#: functions.py:1436
 msgid "Authentication required"
 msgstr "Authentification requise"
 
-#: functions.py:1414 preflight_gui.py:298
+#: functions.py:1437 preflight_gui.py:298
 msgid "Cancel"
 msgstr "Annuler"
 
-#: functions.py:1415
+#: functions.py:1438
 msgid "Authenticate"
 msgstr "S’authentifier"
 
-#: functions.py:1423
+#: functions.py:1446
 msgid "Enter your password"
 msgstr "Saisissez votre mot de passe"
 

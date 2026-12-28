@@ -25,6 +25,9 @@ _OVMF_CANDIDATES = (
     "/usr/share/OVMF/OVMF.fd",
 )
 
+# Virtual Machine Tweak Tool Premium
+_VMTT = "virtual-machine-tweak-tool-premium"
+
 # Self-contained VirtualBox install (adapted from Erik's install script), run as
 # root via pkexec. $1 = the target user to add to vboxusers. Installs -headers
 # for every kernel present, virtualbox + the DKMS host modules, then loads and
@@ -105,6 +108,9 @@ class DoneScreen:
         self.vm_btn.connect("clicked", lambda _w: self._test_vm())
         self.install_btn = Gtk.Button(label=_("Install QEMU"))
         self.install_btn.connect("clicked", lambda _w: self._install_qemu())
+        # only with the premium app: it keeps the machine and can install the ISO by itself
+        self.vmtt_btn = Gtk.Button(label=_("Open in Virtual Machine Tweak Tool"))
+        self.vmtt_btn.connect("clicked", lambda _w: self._open_in_vmtt())
         self.burn_btn = Gtk.Button(label=_("Burn to USB"))
         self.burn_btn.connect("clicked", lambda _w: self._burn())
         self.burn_install_btn = Gtk.Button(label=_("Install USB writer"))
@@ -120,6 +126,7 @@ class DoneScreen:
         bar.append(self.vbox_install_btn)
         bar.append(self.vm_btn)
         bar.append(self.install_btn)
+        bar.append(self.vmtt_btn)
         bar.append(self.burn_btn)
         bar.append(self.burn_install_btn)
         bar.append(self.log_btn)
@@ -168,6 +175,9 @@ class DoneScreen:
         self.vm_btn.set_sensitive(on and has_qemu)
         self.install_btn.set_visible(not has_qemu)
         self.install_btn.set_sensitive(on and not has_qemu)
+        has_vmtt = fn.have(_VMTT)
+        self.vmtt_btn.set_visible(has_vmtt)
+        self.vmtt_btn.set_sensitive(on and has_vmtt)
         has_mintstick = fn.have("mintstick")
         # Show "Burn to USB" when mintstick is present, otherwise the install button.
         self.burn_btn.set_visible(has_mintstick)
@@ -258,6 +268,10 @@ class DoneScreen:
         # of looping back into the ISO.
         cmd += ["-boot", "order=cd", "-cdrom", str(self.iso)]
         subprocess.Popen(cmd)
+
+    def _open_in_vmtt(self):
+        if self.iso:
+            subprocess.Popen([_VMTT, "--install", str(self.iso)], start_new_session=True)
 
     def _test_disk(self):
         """A FRESH 50 GB qcow2 each run, so every test starts with a clean target."""

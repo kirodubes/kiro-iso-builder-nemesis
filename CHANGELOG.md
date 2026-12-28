@@ -4,6 +4,20 @@
 
 ---
 
+## 2026.12.28
+
+### What Changed
+- **New button on the Done screen: Open in Virtual Machine Tweak Tool** (Erik). It opens the ISO that was just built in Virtual Machine
+  Tweak Tool Premium, where the machine stays, gets its own settings and can install itself. The button only shows when that app is
+  installed; Test in QEMU and Test in VirtualBox stay as they are.
+
+### Technical Details
+- Starts `virtual-machine-tweak-tool-premium --install <iso>` (from 26.12-16; an older version just opens). Pressed for real on a virtual
+  screen, with the other app closed and with it open already. Translated in all 13 languages.
+
+### Files Modified
+- `done_gui.py`, `po/`, `locale/`, `CHANGELOG.md`
+
 ## 2026.11.27
 
 ### What Changed
