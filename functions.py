@@ -1353,10 +1353,10 @@ def _child_make_ctty(slave_fd):
 
 
 def low_priority(argv):
-    """argv at the lowest CPU priority: full speed on an idle PC, but the desktop goes first."""
-    # mksquashfs takes every core whatever MAKEFLAGS says. sudo and mkarchiso inherit the nice value.
-    # nice adds to the current value (ananicy may have raised the app), so 39 reaches the maximum, 19, from anywhere.
-    return ["nice", "-n", "39", *argv]
+    """argv under the idle scheduling policy: full speed on an idle PC, but the desktop goes first."""
+    # mksquashfs takes every core whatever MAKEFLAGS says. Not nice: ananicy-cpp, which Kiro ships, has a rule that
+    # sets bash back to -4, and the whole build inherits that. It leaves the policy alone, also through sudo.
+    return ["chrt", "--idle", "0", *argv]
 
 
 def run_in_pty(argv, cwd, on_line, on_done, ask_password, on_start=None):

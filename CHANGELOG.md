@@ -11,14 +11,16 @@
   Lean keeps the desktop, Firefox, VLC, printing, Bluetooth and the basic tools and leaves 63 of the 121 optional packages out: an
   estimated 1.9 GB less on a Cinnamon or XFCE ISO. Every package can still be changed on the next page. Reason: a reviewer on YouTube
   unticked 47 packages by hand, which took him 6 minutes and saved 1.7 GB.
-- **The desktop goes first during a build.** The build now runs at the lowest CPU priority. The final compression uses every core,
+- **The desktop goes first during a build.** The build now only takes the CPU time that nothing else wants. The final compression uses every core,
   whatever "Keep 2 cores free" in ATT says, and made the reviewer's PC sluggish.
 
 ### Technical Details
 - `LEAN_KEEP` in `functions.py` lists what stays, so a new optional package is left out of Lean until it is added there. An edition's
   own extras stay. The choice is applied on Save & Continue and jumps back to Keep my selection, so saving again keeps later changes.
-- `low_priority()` puts `nice -n 39` in front of the build: nice adds to the current value, and ananicy may have raised the app.
-  Measured on two busy cores: the slowest 1 % of a desktop job waited 2 ms extra instead of 8; compressing took 69 s instead of 66 s.
+- `low_priority()` starts the build with `chrt --idle 0` (SCHED_IDLE). The first version today (26.12-03) used `nice`, and a real ISO
+  build showed that it did nothing on Kiro: ananicy-cpp sets bash back to -4 and the whole build inherits that. It leaves the policy
+  alone, and sudo passes it on. Measured on two busy cores: the slowest 1 % of a desktop job took 16 ms instead of 22, against 15 with
+  no compression running.
 - Three unit tests. Five new texts, translated in all 13 languages.
 
 ### Files Modified

@@ -284,11 +284,14 @@ class LeanChoice(unittest.TestCase):
         configure_gui.ConfigureScreen._apply_package_choice(screen)
         self.assertEqual(fn.read_excludes(), set())
 
-    def test_build_runs_at_low_priority_through_children(self):
+    def test_build_runs_at_idle_policy_through_children(self):
+        import os
         import subprocess
 
-        out = subprocess.run(fn.low_priority(["bash", "-c", "setsid -w nice"]), capture_output=True, text=True)
-        self.assertEqual(out.stdout.strip(), "19")
+        ask = "import os; print(os.sched_getscheduler(0))"
+        out = subprocess.run(fn.low_priority(["bash", "-c", f"setsid -w python3 -c '{ask}'"]),
+                             capture_output=True, text=True)
+        self.assertEqual(out.stdout.strip(), str(os.SCHED_IDLE))
 
 
 class ForceUpdateKeepsChoices(unittest.TestCase):
