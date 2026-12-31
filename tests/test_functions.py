@@ -256,10 +256,17 @@ class LeanChoice(unittest.TestCase):
         self.tmp.cleanup()
 
     def test_lean_drops_optional_packages_only(self):
-        lean = fn.lean_excludes()
+        lean = fn.lean_excludes(["xfce"])
         self.assertIn("gimp", lean)
         for kept in ("bat", "base", "archlinux-tweak-tool", "mousepad"):
             self.assertNotIn(kept, lean)
+
+    def test_japanese_font_stays_for_the_chadwm_bars(self):
+        font = "adobe-source-han-sans-jp-fonts"
+        with mock.patch.object(fn, "read_tier3", return_value=[("Fonts", [font, "ttf-roboto"])]):
+            self.assertEqual(fn.lean_excludes(["xfce"]), {font, "ttf-roboto"})
+            for editions in (["chadwm"], ["ohmychadwm"], ["xfce", "chadwm"]):
+                self.assertEqual(fn.lean_excludes(editions), {"ttf-roboto"})
 
     def test_choice_is_applied_once(self):
         import configure_gui
@@ -275,13 +282,13 @@ class LeanChoice(unittest.TestCase):
 
         screen = type("S", (), {})()
         screen.package_choice = Drop()
-        configure_gui.ConfigureScreen._apply_package_choice(screen)
-        self.assertEqual(fn.read_excludes(), fn.lean_excludes())
+        configure_gui.ConfigureScreen._apply_package_choice(screen, ["xfce"])
+        self.assertEqual(fn.read_excludes(), fn.lean_excludes(["xfce"]))
         fn.write_excludes({"foo"})
-        configure_gui.ConfigureScreen._apply_package_choice(screen)
+        configure_gui.ConfigureScreen._apply_package_choice(screen, ["xfce"])
         self.assertEqual(fn.read_excludes(), {"foo"}, "a second save keeps the user's own changes")
         screen.package_choice.selected = 1
-        configure_gui.ConfigureScreen._apply_package_choice(screen)
+        configure_gui.ConfigureScreen._apply_package_choice(screen, ["xfce"])
         self.assertEqual(fn.read_excludes(), set())
 
     def test_build_runs_at_idle_policy_through_children(self):

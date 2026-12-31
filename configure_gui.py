@@ -463,13 +463,13 @@ class ConfigureScreen:
         fn.set_conf("bump_version", "yes" if self.bump.get_active() else "no")
         fn.set_conf("clean_pacman_cache", "yes" if self.clean.get_active() else "no")
         fn.set_conf("remove_build_folder", "yes" if self.remove_build.get_active() else "no")
-        self._apply_package_choice()
+        self._apply_package_choice(checked)
         self.window.navigate("packages")
 
-    def _apply_package_choice(self):
+    def _apply_package_choice(self, editions):
         choice = self.package_choice.get_selected()
         if choice:
-            fn.write_excludes(fn.lean_excludes() if choice == 2 else set())
+            fn.write_excludes(fn.lean_excludes(editions) if choice == 2 else set())
         # Back to Keep, so saving this page again does not undo changes made on the Packages page.
         self.package_choice.set_selected(0)
 

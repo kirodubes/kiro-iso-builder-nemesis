@@ -860,9 +860,17 @@ LEAN_KEEP = frozenset("""
 """.split())
 
 
-def lean_excludes():
-    """The TIER 3 packages the Lean choice leaves out; an edition's own extras stay."""
-    return {p for _c, pkgs in read_tier3() for p in pkgs} - LEAN_KEEP
+# Kept by Lean only when the edition is ticked: both bars can show Japanese numbers as tags.
+LEAN_KEEP_EDITION = {
+    "chadwm": {"adobe-source-han-sans-jp-fonts"},
+    "ohmychadwm": {"adobe-source-han-sans-jp-fonts"},
+}
+
+
+def lean_excludes(editions):
+    """The TIER 3 packages the Lean choice leaves out for these editions; an edition's own extras stay."""
+    keep = LEAN_KEEP.union(*(LEAN_KEEP_EDITION.get(e, ()) for e in editions))
+    return {p for _c, pkgs in read_tier3() for p in pkgs} - keep
 
 
 def package_rows(editions):

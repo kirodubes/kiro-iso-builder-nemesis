@@ -13,15 +13,18 @@
   unticked 47 packages by hand, which took him 6 minutes and saved 1.7 GB.
 - **The desktop goes first during a build.** The build now only takes the CPU time that nothing else wants. The final compression uses every core,
   whatever "Keep 2 cores free" in ATT says, and made the reviewer's PC sluggish.
+- **Lean keeps the Japanese font for chadwm and ohmychadwm.** Their bars can show Japanese numbers as tags. The other editions leave
+  it out, as before.
 
 ### Technical Details
+- `LEAN_KEEP_EDITION` in `functions.py` holds what Lean keeps per edition; `lean_excludes()` now takes the ticked editions.
 - `LEAN_KEEP` in `functions.py` lists what stays, so a new optional package is left out of Lean until it is added there. An edition's
   own extras stay. The choice is applied on Save & Continue and jumps back to Keep my selection, so saving again keeps later changes.
 - `low_priority()` starts the build with `chrt --idle 0` (SCHED_IDLE). The first version today (26.12-03) used `nice`, and a real ISO
   build showed that it did nothing on Kiro: ananicy-cpp sets bash back to -4 and the whole build inherits that. It leaves the policy
   alone, and sudo passes it on. Measured on two busy cores: the slowest 1 % of a desktop job took 16 ms instead of 22, against 15 with
   no compression running.
-- Three unit tests. Five new texts, translated in all 13 languages.
+- Four unit tests. Five new texts, translated in all 13 languages.
 
 ### Files Modified
 - `functions.py`, `configure_gui.py`, `build_gui.py`, `tests/test_functions.py`, `README.md`, `po/`, `locale/`, `CHANGELOG.md`
