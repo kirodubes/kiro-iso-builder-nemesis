@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-iso-builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 06:33+0100\n"
+"POT-Creation-Date: 2026-12-31 05:30+0100\n"
 "PO-Revision-Date: 2026-11-01 06:14+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -59,11 +59,11 @@ msgstr "Răspunde la solicitarea compilării (de exemplu, y), apoi apasă Enter"
 msgid "Send"
 msgstr "Trimite"
 
-#: build_gui.py:108 configure_gui.py:195 extras_gui.py:88 packages_gui.py:107
+#: build_gui.py:108 configure_gui.py:206 extras_gui.py:88 packages_gui.py:107
 msgid "← Back"
 msgstr "← Înapoi"
 
-#: build_gui.py:117 configure_gui.py:460
+#: build_gui.py:117 configure_gui.py:479
 #, python-brace-format
 msgid "{repo} clone not found; fix it on the Pre-flight screen."
 msgstr ""
@@ -179,11 +179,11 @@ msgstr "Curățare încheiată"
 msgid "Cleanup failed (exit {code})"
 msgstr "Eroare la curățare (cod de ieșire {code})"
 
-#: build_gui.py:308 preflight_gui.py:330
+#: build_gui.py:308 preflight_gui.py:331
 msgid "Remove the leftover build folder?"
 msgstr "Elimini dosarul de compilare rămas?"
 
-#: build_gui.py:309 preflight_gui.py:331
+#: build_gui.py:309 preflight_gui.py:332
 #, python-brace-format
 msgid ""
 "{path}{size}\n"
@@ -197,11 +197,11 @@ msgstr ""
 "că nu îl poți elimina din managerul de fișiere. Îl poți păstra; următoarea "
 "compilare va folosi din nou această locație."
 
-#: build_gui.py:312 preflight_gui.py:335
+#: build_gui.py:312 preflight_gui.py:336
 msgid "Keep"
 msgstr "Păstrează"
 
-#: build_gui.py:312 preflight_gui.py:335
+#: build_gui.py:312 preflight_gui.py:336
 msgid "Remove"
 msgstr "Elimină"
 
@@ -228,7 +228,7 @@ msgstr ""
 msgid "Remove failed (exit {code})"
 msgstr "Eliminarea a eșuat (cod de ieșire {code})"
 
-#: build_gui.py:333 functions.py:1154 functions.py:1176
+#: build_gui.py:333 functions.py:1182 functions.py:1204
 msgid "Removed"
 msgstr "Eliminat"
 
@@ -262,11 +262,37 @@ msgid "These write straight to build.conf; the CLI uses the same file."
 msgstr ""
 "Aceste setări sunt scrise direct în build.conf; CLI folosește același fișier."
 
-#: configure_gui.py:78 functions.py:1013
+#: configure_gui.py:79
+msgid "Everything"
+msgstr "Totul"
+
+#: configure_gui.py:79
+msgid "Keep my selection"
+msgstr "Păstrează selecția mea"
+
+#: configure_gui.py:79
+msgid "Lean"
+msgstr "Redusă"
+
+#: configure_gui.py:80
+msgid "Optional packages"
+msgstr "Pachete opționale"
+
+#: configure_gui.py:82
+msgid ""
+"Lean keeps your desktop, Firefox, VLC, printing, Bluetooth and the basic "
+"tools, and leaves the other optional packages out. You can still change "
+"every package on the next page."
+msgstr ""
+"Redusă păstrează mediul desktop, Firefox, VLC, imprimarea, Bluetooth și "
+"instrumentele de bază și omite celelalte pachete opționale. Poți modifica în "
+"continuare fiecare pachet pe pagina următoare."
+
+#: configure_gui.py:89 functions.py:1041
 msgid "NVIDIA driver"
 msgstr "Driver NVIDIA"
 
-#: configure_gui.py:80
+#: configure_gui.py:91
 msgid ""
 "AMD / Intel / a VM (no NVIDIA card)? Pick 'none': no NVIDIA driver is baked "
 "in, and at boot choose the first entry, 'open source: AMD / Intel', which "
@@ -277,23 +303,23 @@ msgstr ""
 "source: AMD / Intel', care blochează NVIDIA. Celelalte opțiuni includ setul "
 "de drivere NVIDIA ales."
 
-#: configure_gui.py:92
+#: configure_gui.py:103
 msgid "Kernel source"
 msgstr "Sursa kernelului"
 
-#: configure_gui.py:100
+#: configure_gui.py:111
 msgid "First kernel (boots the live ISO)"
 msgstr "Primul kernel (pornește ISO-ul live)"
 
-#: configure_gui.py:101
+#: configure_gui.py:112
 msgid "Second kernel (optional)"
 msgstr "Al doilea kernel (opțional)"
 
-#: configure_gui.py:104
+#: configure_gui.py:115
 msgid "Refresh kernels"
 msgstr "Reîmprospătează kernelurile"
 
-#: configure_gui.py:112
+#: configure_gui.py:123
 msgid ""
 "The list includes every kernel offered by the repos that has matching "
 "-headers (those headers are installed automatically for DKMS drivers). "
@@ -304,23 +330,23 @@ msgstr ""
 "DKMS). Filtrează după sursa de mai sus și scrie în lista derulantă pentru a "
 "căuta."
 
-#: configure_gui.py:122
+#: configure_gui.py:133
 msgid "Enable CachyOS repo"
 msgstr "Activează depozitul CachyOS"
 
-#: configure_gui.py:132
+#: configure_gui.py:143
 msgid "Editions (desktops and window managers)"
 msgstr "Ediții (medii desktop și administratori de ferestre)"
 
-#: configure_gui.py:137
+#: configure_gui.py:148
 msgid "Desktops"
 msgstr "Medii desktop"
 
-#: configure_gui.py:142
+#: configure_gui.py:153
 msgid "Window managers"
 msgstr "Administratori de ferestre"
 
-#: configure_gui.py:149
+#: configure_gui.py:160
 msgid ""
 "Tick what you want; each becomes a session you can pick at the SDDM login "
 "screen. Tick at least one."
@@ -328,64 +354,64 @@ msgstr ""
 "Bifează ce dorești; fiecare ediție va fi o sesiune pe care o poți alege în "
 "ecranul de autentificare SDDM. Bifează cel puțin una."
 
-#: configure_gui.py:162
+#: configure_gui.py:173
 msgid "Default session (boots first)"
 msgstr "Sesiune implicită (pornește prima)"
 
-#: configure_gui.py:164
+#: configure_gui.py:175
 msgid "Which ticked edition the live ISO logs into first."
 msgstr "Ediția bifată care pornește prima în ISO-ul live."
 
-#: configure_gui.py:169
+#: configure_gui.py:180
 msgid "Advanced"
 msgstr "Avansat"
 
-#: configure_gui.py:172
+#: configure_gui.py:183
 msgid "Bump version before building"
 msgstr "Mărește versiunea înainte de compilare"
 
-#: configure_gui.py:174
+#: configure_gui.py:185
 msgid "Clean pacman cache"
 msgstr "Curăță memoria cache pacman"
 
-#: configure_gui.py:176
+#: configure_gui.py:187
 msgid "Remove build folder after build"
 msgstr "Elimină dosarul de compilare după terminare"
 
-#: configure_gui.py:191
+#: configure_gui.py:202
 msgid "Reset to defaults"
 msgstr "Restabilește valorile implicite"
 
-#: configure_gui.py:193
+#: configure_gui.py:204
 msgid "Import build profile…"
 msgstr "Importă profilul de compilare…"
 
-#: configure_gui.py:197 extras_gui.py:90 packages_gui.py:109
+#: configure_gui.py:208 extras_gui.py:90 packages_gui.py:109
 msgid "Save & Continue →"
 msgstr "Salvează și continuă →"
 
-#: configure_gui.py:212
+#: configure_gui.py:223
 msgid "build.conf not found; fix the clone on the Pre-flight screen."
 msgstr ""
 "build.conf nu a fost găsit; repară clona în ecranul Verificări preliminare."
 
-#: configure_gui.py:335
+#: configure_gui.py:346
 msgid "Reset to defaults; click Save & Continue to apply."
 msgstr ""
 "Valorile implicite au fost restabilite; apasă Salvează și continuă pentru a "
 "le aplica."
 
-#: configure_gui.py:340
+#: configure_gui.py:351
 msgid "Detecting…"
 msgstr "Se detectează…"
 
-#: configure_gui.py:353
+#: configure_gui.py:364
 msgid "None found; sync repos first. Keeping the built-in list."
 msgstr ""
 "Nu s-a găsit nimic; sincronizează mai întâi depozitele. Se păstrează lista "
 "încorporată."
 
-#: configure_gui.py:357
+#: configure_gui.py:368
 #, python-brace-format
 msgid "Found {count} kernel."
 msgid_plural "Found {count} kernels."
@@ -393,7 +419,7 @@ msgstr[0] "A fost găsit {count} kernel."
 msgstr[1] "Au fost găsite {count} kerneluri."
 msgstr[2] "Au fost găsite {count} de kerneluri."
 
-#: configure_gui.py:367
+#: configure_gui.py:378
 msgid ""
 "CachyOS repo is disabled (Kiro's default); enable it to add the CachyOS-only "
 "kernels (eevdf, hardened, server, …)."
@@ -401,34 +427,34 @@ msgstr ""
 "Depozitul CachyOS este dezactivat (implicit în Kiro); activează-l pentru a "
 "adăuga kerneluri disponibile doar în CachyOS (eevdf, hardened, server, …)."
 
-#: configure_gui.py:372
+#: configure_gui.py:383
 msgid "Enabling CachyOS repo…"
 msgstr "Se activează depozitul CachyOS…"
 
-#: configure_gui.py:382
+#: configure_gui.py:393
 msgid "CachyOS repo enabled; refreshing kernels…"
 msgstr "Depozitul CachyOS a fost activat; se reîmprospătează kernelurile…"
 
-#: configure_gui.py:385
+#: configure_gui.py:396
 #, python-brace-format
 msgid "Enabling CachyOS failed (exit {code})."
 msgstr "CachyOS nu a putut fi activat (cod de ieșire {code})."
 
-#: configure_gui.py:441
+#: configure_gui.py:452
 msgid "Tick at least one desktop or window manager; an ISO needs a session."
 msgstr ""
 "Bifează cel puțin un mediu desktop sau administrator de ferestre; un ISO are "
 "nevoie de o sesiune."
 
-#: configure_gui.py:464
+#: configure_gui.py:483
 msgid "Import build profile"
 msgstr "Importă profilul de compilare"
 
-#: configure_gui.py:467
+#: configure_gui.py:486
 msgid "Kiro build profiles"
 msgstr "Profiluri de compilare Kiro"
 
-#: configure_gui.py:487
+#: configure_gui.py:507
 #, python-brace-format
 msgid ""
 "Imported profile; {count} package to remove. Review the settings, then click "
@@ -717,12 +743,12 @@ msgstr[1] "Listă importată; au fost bifate {count} aplicații pentru adăugare
 msgstr[2] ""
 "Listă importată; au fost bifate {count} de aplicații pentru adăugare."
 
-#: functions.py:960
+#: functions.py:988
 #, python-brace-format
 msgid "Estimated ISO size: about {size} GB."
 msgstr "Dimensiunea estimată a ISO: aproximativ {size} GB."
 
-#: functions.py:961
+#: functions.py:989
 #, python-brace-format
 msgid ""
 "Estimated ISO size: about {size} GB ({saved} GB less than with every package "
@@ -731,81 +757,81 @@ msgstr ""
 "Dimensiunea estimată a ISO: aproximativ {size} GB (cu {saved} GB mai puțin "
 "decât cu toate pachetele bifate)."
 
-#: functions.py:1010
+#: functions.py:1038
 msgid "Editions"
 msgstr "Ediții"
 
-#: functions.py:1011
+#: functions.py:1039
 msgid "Default session"
 msgstr "Sesiune implicită"
 
-#: functions.py:1012
+#: functions.py:1040
 msgid "Kernel"
 msgstr "Kernel"
 
-#: functions.py:1154
+#: functions.py:1182
 msgid "Core"
 msgstr "Bază"
 
-#: functions.py:1154
+#: functions.py:1182
 msgid "Frozen"
 msgstr "Înghețate"
 
-#: functions.py:1155
+#: functions.py:1183
 msgid "Comes back"
 msgstr "Revin"
 
-#: functions.py:1155
+#: functions.py:1183
 msgid "Pulled in"
 msgstr "Aduse"
 
-#: functions.py:1156
+#: functions.py:1184
 msgid "Estimated ISO size"
 msgstr "Dimensiunea estimată a ISO"
 
-#: functions.py:1158
+#: functions.py:1186
 msgid "Search packages or reasons..."
 msgstr "Caută pachete sau motive…"
 
-#: functions.py:1164
+#: functions.py:1192
 msgid "Kiro ISO build summary"
 msgstr "Rezumatul build-ului ISO Kiro"
 
-#: functions.py:1165
+#: functions.py:1193
 msgid "What this build puts on the ISO, and why."
 msgstr "Ce pune acest build pe ISO și de ce."
 
-#: functions.py:1168
+#: functions.py:1196
 msgid "This build"
 msgstr "Acest build"
 
-#: functions.py:1177
+#: functions.py:1205
 msgid ""
 "You unticked these and nothing else needs them, so they are not on the ISO."
 msgstr ""
 "Le-ai debifat și nimic altceva nu are nevoie de ele, așa că nu sunt pe ISO."
 
-#: functions.py:1178
+#: functions.py:1206
 msgid "Nothing removed."
 msgstr "Nimic eliminat."
 
-#: functions.py:1180
+#: functions.py:1208
 msgid "Comes back anyway"
 msgstr "Revin oricum"
 
-#: functions.py:1181
+#: functions.py:1209
 msgid "You unticked these, but they still ship. The reason is on the right."
 msgstr "Le-ai debifat, dar sunt incluse oricum. Motivul este în dreapta."
 
-#: functions.py:1182
+#: functions.py:1210
 msgid "Every unticked package is really gone."
 msgstr "Fiecare pachet debifat a dispărut cu adevărat."
 
-#: functions.py:1186
+#: functions.py:1214
 msgid "Pulled in by your choices"
 msgstr "Aduse de alegerile tale"
 
-#: functions.py:1187
+#: functions.py:1215
 msgid ""
 "Dependencies of your editions, add-ons and optional apps that the core alone "
 "would not bring."
@@ -813,11 +839,11 @@ msgstr ""
 "Dependențe ale edițiilor, add-on-urilor și aplicațiilor opționale pe care "
 "baza singură nu le-ar aduce."
 
-#: functions.py:1190
+#: functions.py:1218
 msgid "Frozen, TIER 1"
 msgstr "Înghețate, TIER 1"
 
-#: functions.py:1191
+#: functions.py:1219
 msgid ""
 "Always ship. Removing any of these breaks the build, the live boot or the "
 "installer."
@@ -825,32 +851,32 @@ msgstr ""
 "Incluse mereu. Eliminarea oricăruia strică build-ul, pornirea live sau "
 "instalatorul."
 
-#: functions.py:1194
+#: functions.py:1222
 msgid "Core, TIER 2"
 msgstr "Bază, TIER 2"
 
-#: functions.py:1195
+#: functions.py:1223
 msgid "Always ship. The base of every Kiro system."
 msgstr "Incluse mereu. Baza oricărui sistem Kiro."
 
-#: functions.py:1197
+#: functions.py:1225
 #, python-brace-format
 msgid "Generated {date} from {source}"
 msgstr "Generat la {date} din {source}"
 
-#: functions.py:1436
+#: functions.py:1471
 msgid "Authentication required"
 msgstr "Este necesară autentificarea"
 
-#: functions.py:1437 preflight_gui.py:298
+#: functions.py:1472 preflight_gui.py:299
 msgid "Cancel"
 msgstr "Anulează"
 
-#: functions.py:1438
+#: functions.py:1473
 msgid "Authenticate"
 msgstr "Autentifică-te"
 
-#: functions.py:1446
+#: functions.py:1481
 msgid "Enter your password"
 msgstr "Introdu parola"
 
@@ -1374,7 +1400,7 @@ msgstr "Unde trebuie compilat Kiro?"
 msgid "Browse…"
 msgstr "Răsfoiește…"
 
-#: preflight_gui.py:54
+#: preflight_gui.py:58
 msgid ""
 "The clone, the build files (kiro-build) and the finished ISO (kiro-Out) all "
 "live in this one folder."
@@ -1382,67 +1408,67 @@ msgstr ""
 "Clona, fișierele compilării (kiro-build) și ISO-ul final (kiro-Out) se află "
 "în acest dosar."
 
-#: preflight_gui.py:62
+#: preflight_gui.py:66
 msgid "Then confirm the host is ready and fix anything red before building."
 msgstr ""
 "Apoi confirmă că gazda este pregătită și repară tot ce apare cu roșu înainte "
 "de compilare."
 
-#: preflight_gui.py:68
+#: preflight_gui.py:72
 msgid "Re-check"
 msgstr "Verifică din nou"
 
-#: preflight_gui.py:70
+#: preflight_gui.py:74
 msgid "Fix all"
 msgstr "Remediază tot"
 
-#: preflight_gui.py:84
+#: preflight_gui.py:88
 msgid "Fix log"
 msgstr "Jurnalul remedierilor"
 
-#: preflight_gui.py:92
+#: preflight_gui.py:96
 msgid "Continue to Configure →"
 msgstr "Continuă la Configurare →"
 
-#: preflight_gui.py:107
+#: preflight_gui.py:111
 msgid "Running checks…"
 msgstr "Se rulează verificările…"
 
-#: preflight_gui.py:143
+#: preflight_gui.py:146
 #, python-brace-format
 msgid "Not found; will clone to {path}"
 msgstr "Nu a fost găsit; se va clona în {path}"
 
-#: preflight_gui.py:147
+#: preflight_gui.py:150
 #, python-brace-format
 msgid "Choose where {repo} lives (or should be cloned)"
 msgstr "Alege unde se află {repo} (sau unde se va clona)"
 
-#: preflight_gui.py:163
+#: preflight_gui.py:164
 #, python-brace-format
 msgid "{repo} location set to {path}"
 msgstr "Locația {repo} a fost setată la {path}"
 
-#: preflight_gui.py:167
+#: preflight_gui.py:168
 #, python-brace-format
 msgid "{path} already exists but is not a {repo} clone. Pick another folder."
 msgstr "{path} există deja, dar nu este o clonă {repo}. Alege alt dosar."
 
-#: preflight_gui.py:173
+#: preflight_gui.py:174
 #, python-brace-format
 msgid "{repo} location set to {path}; it will be cloned here."
 msgstr "Locația {repo} a fost setată la {path}; se va clona aici."
 
-#: preflight_gui.py:217
+#: preflight_gui.py:218
 msgid "Fix"
 msgstr "Remediază"
 
-#: preflight_gui.py:294
+#: preflight_gui.py:295
 #, python-brace-format
 msgid "Update {repo} to the latest?"
 msgstr "Actualizezi {repo} la cea mai recentă versiune?"
 
-#: preflight_gui.py:295
+#: preflight_gui.py:296
 msgid ""
 "The clone has local changes from building. They will be discarded and the "
 "repo reset to the latest. Your package selection, add-ons and build.conf are "
@@ -1452,7 +1478,7 @@ msgstr ""
 "depozitul va reveni la cea mai recentă versiune. Se vor păstra selecția de "
 "pachete, extra-urile și build.conf."
 
-#: preflight_gui.py:298
+#: preflight_gui.py:299
 msgid "Discard & update"
 msgstr "Elimină și actualizează"
 

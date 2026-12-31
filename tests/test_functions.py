@@ -245,6 +245,52 @@ class PackageLogic(unittest.TestCase):
         self.assertTrue(fn.package_selection_path().read_text().startswith("# Optional packages to EXCLUDE"))
 
 
+class LeanChoice(unittest.TestCase):
+    """The Lean choice on Configure and the low build priority."""
+
+    def setUp(self):
+        self.tmp, bs = fixture.make_repo()
+        fixture.install(fn, bs)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_lean_drops_optional_packages_only(self):
+        lean = fn.lean_excludes()
+        self.assertIn("gimp", lean)
+        for kept in ("bat", "base", "archlinux-tweak-tool", "mousepad"):
+            self.assertNotIn(kept, lean)
+
+    def test_choice_is_applied_once(self):
+        import configure_gui
+
+        class Drop:
+            selected = 2
+
+            def get_selected(self):
+                return self.selected
+
+            def set_selected(self, n):
+                self.selected = n
+
+        screen = type("S", (), {})()
+        screen.package_choice = Drop()
+        configure_gui.ConfigureScreen._apply_package_choice(screen)
+        self.assertEqual(fn.read_excludes(), fn.lean_excludes())
+        fn.write_excludes({"foo"})
+        configure_gui.ConfigureScreen._apply_package_choice(screen)
+        self.assertEqual(fn.read_excludes(), {"foo"}, "a second save keeps the user's own changes")
+        screen.package_choice.selected = 1
+        configure_gui.ConfigureScreen._apply_package_choice(screen)
+        self.assertEqual(fn.read_excludes(), set())
+
+    def test_build_runs_at_low_priority_through_children(self):
+        import subprocess
+
+        out = subprocess.run(fn.low_priority(["bash", "-c", "setsid -w nice"]), capture_output=True, text=True)
+        self.assertEqual(out.stdout.strip(), "19")
+
+
 class ForceUpdateKeepsChoices(unittest.TestCase):
     """The dirty-tree update resets the clone but keeps the selection and add-on files."""
 

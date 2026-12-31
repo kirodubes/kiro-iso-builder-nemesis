@@ -74,6 +74,17 @@ class ConfigureScreen:
         form = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
         form.add_css_class("card")
 
+        # Keep / Everything / Lean, in this order; see _apply_package_choice.
+        self.package_choice = Gtk.DropDown.new_from_strings(
+            [_("Keep my selection"), _("Everything"), _("Lean")])
+        form.append(_labelled(_("Optional packages"), self.package_choice))
+        lean_note = Gtk.Label(
+            label=_("Lean keeps your desktop, Firefox, VLC, printing, Bluetooth and the basic tools, and leaves "
+                    "the other optional packages out. You can still change every package on the next page."),
+            xalign=0, wrap=True)
+        lean_note.add_css_class("dim-label")
+        form.append(lean_note)
+
         self.nvidia = Gtk.DropDown.new_from_strings(NVIDIA)
         form.append(_labelled(_("NVIDIA driver"), self.nvidia))
         nv_hint = Gtk.Label(
@@ -452,7 +463,15 @@ class ConfigureScreen:
         fn.set_conf("bump_version", "yes" if self.bump.get_active() else "no")
         fn.set_conf("clean_pacman_cache", "yes" if self.clean.get_active() else "no")
         fn.set_conf("remove_build_folder", "yes" if self.remove_build.get_active() else "no")
+        self._apply_package_choice()
         self.window.navigate("packages")
+
+    def _apply_package_choice(self):
+        choice = self.package_choice.get_selected()
+        if choice:
+            fn.write_excludes(fn.lean_excludes() if choice == 2 else set())
+        # Back to Keep, so saving this page again does not undo changes made on the Packages page.
+        self.package_choice.set_selected(0)
 
     # ── import a shareable build profile (settings + package selection) ─
     def _import_profile(self):
@@ -483,6 +502,7 @@ class ConfigureScreen:
         conf.update(settings)
         self._apply(conf)
         fn.write_excludes(excludes)
+        self.package_choice.set_selected(0)
         self.status.set_text(ngettext(
             "Imported profile; {count} package to remove. Review the settings, then click Save & Continue.",
             "Imported profile; {count} packages to remove. Review the settings, then click Save & Continue.",

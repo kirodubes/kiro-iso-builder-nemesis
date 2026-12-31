@@ -21,7 +21,7 @@ Works on any Arch-based host (Arch, CachyOS, EndeavourOS, Garuda, …).
 
 1. **Pre-flight** — checks the host (repo present, Arch-based, polkit agent, `archiso`/`grub`,
    Chaotic + CachyOS repos, disk space, kernel tokens, NVIDIA choice) and offers one-click fixes.
-2. **Configure** — `nvidia_driver`, `kernel` (two dropdowns + a **Detect** button that lists
+2. **Configure** — **Optional packages** (Keep my selection, Everything, or **Lean**: about 1.9 GB less in one click), `nvidia_driver`, `kernel` (two dropdowns + a **Detect** button that lists
    the host's real kernels — only those with matching `-headers`), `bump_version` and a few
    advanced knobs, written straight to `build.conf`. Headers install automatically per kernel.
 3. **Build** — the estimated ISO size (also under the Packages list, with what your unticks save), then the live log + phase progress (auto-derived from the build script), stoppable. **Show summary** opens a browser page listing what the build removes, keeps (and why) and pulls in.

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-iso-builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 06:33+0100\n"
+"POT-Creation-Date: 2026-12-31 05:30+0100\n"
 "PO-Revision-Date: 2026-11-01 06:14+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -55,11 +55,11 @@ msgstr "回复构建提示（例如 y），然后按 Enter"
 msgid "Send"
 msgstr "发送"
 
-#: build_gui.py:108 configure_gui.py:195 extras_gui.py:88 packages_gui.py:107
+#: build_gui.py:108 configure_gui.py:206 extras_gui.py:88 packages_gui.py:107
 msgid "← Back"
 msgstr "← 返回"
 
-#: build_gui.py:117 configure_gui.py:460
+#: build_gui.py:117 configure_gui.py:479
 #, python-brace-format
 msgid "{repo} clone not found; fix it on the Pre-flight screen."
 msgstr "未找到 {repo} 克隆仓库；请在预检页面修复。"
@@ -171,11 +171,11 @@ msgstr "清理完成"
 msgid "Cleanup failed (exit {code})"
 msgstr "清理失败（退出代码 {code}）"
 
-#: build_gui.py:308 preflight_gui.py:330
+#: build_gui.py:308 preflight_gui.py:331
 msgid "Remove the leftover build folder?"
 msgstr "要删除剩余的构建目录吗？"
 
-#: build_gui.py:309 preflight_gui.py:331
+#: build_gui.py:309 preflight_gui.py:332
 #, python-brace-format
 msgid ""
 "{path}{size}\n"
@@ -188,11 +188,11 @@ msgstr ""
 "该目录归 root 所有（mkarchiso 以 root 身份运行），因此无法在文件管理器中删"
 "除。你可以保留它；下次构建会重复使用此位置。"
 
-#: build_gui.py:312 preflight_gui.py:335
+#: build_gui.py:312 preflight_gui.py:336
 msgid "Keep"
 msgstr "保留"
 
-#: build_gui.py:312 preflight_gui.py:335
+#: build_gui.py:312 preflight_gui.py:336
 msgid "Remove"
 msgstr "移除"
 
@@ -218,7 +218,7 @@ msgstr "── 删除构建目录失败（退出代码 {code}）──"
 msgid "Remove failed (exit {code})"
 msgstr "删除失败（退出代码 {code}）"
 
-#: build_gui.py:333 functions.py:1154 functions.py:1176
+#: build_gui.py:333 functions.py:1182 functions.py:1204
 msgid "Removed"
 msgstr "已删除"
 
@@ -251,11 +251,36 @@ msgstr "配置构建"
 msgid "These write straight to build.conf; the CLI uses the same file."
 msgstr "这些设置会直接写入 build.conf；CLI 也使用同一个文件。"
 
-#: configure_gui.py:78 functions.py:1013
+#: configure_gui.py:79
+msgid "Everything"
+msgstr "全部"
+
+#: configure_gui.py:79
+msgid "Keep my selection"
+msgstr "保留我的选择"
+
+#: configure_gui.py:79
+msgid "Lean"
+msgstr "精简版"
+
+#: configure_gui.py:80
+msgid "Optional packages"
+msgstr "可选软件包"
+
+#: configure_gui.py:82
+msgid ""
+"Lean keeps your desktop, Firefox, VLC, printing, Bluetooth and the basic "
+"tools, and leaves the other optional packages out. You can still change "
+"every package on the next page."
+msgstr ""
+"精简版会保留桌面环境、Firefox、VLC、打印功能、Bluetooth 和基本工具，并省略其"
+"他可选软件包。你仍然可以在下一页更改每个软件包。"
+
+#: configure_gui.py:89 functions.py:1041
 msgid "NVIDIA driver"
 msgstr "NVIDIA 驱动"
 
-#: configure_gui.py:80
+#: configure_gui.py:91
 msgid ""
 "AMD / Intel / a VM (no NVIDIA card)? Pick 'none': no NVIDIA driver is baked "
 "in, and at boot choose the first entry, 'open source: AMD / Intel', which "
@@ -265,23 +290,23 @@ msgstr ""
 "NVIDIA 驱动。启动时请选择第一个选项“open source: AMD / Intel”，它会屏蔽 "
 "NVIDIA。其他选项会包含各自对应的 NVIDIA 驱动。"
 
-#: configure_gui.py:92
+#: configure_gui.py:103
 msgid "Kernel source"
 msgstr "内核来源"
 
-#: configure_gui.py:100
+#: configure_gui.py:111
 msgid "First kernel (boots the live ISO)"
 msgstr "第一个内核（启动 Live ISO）"
 
-#: configure_gui.py:101
+#: configure_gui.py:112
 msgid "Second kernel (optional)"
 msgstr "第二个内核（可选）"
 
-#: configure_gui.py:104
+#: configure_gui.py:115
 msgid "Refresh kernels"
 msgstr "刷新内核"
 
-#: configure_gui.py:112
+#: configure_gui.py:123
 msgid ""
 "The list includes every kernel offered by the repos that has matching "
 "-headers (those headers are installed automatically for DKMS drivers). "
@@ -290,23 +315,23 @@ msgstr ""
 "列表包含仓库中所有可用且有对应 -headers 的内核（这些头文件会为 DKMS 驱动自动"
 "安装）。可按上方来源筛选，或在下拉框中输入以搜索。"
 
-#: configure_gui.py:122
+#: configure_gui.py:133
 msgid "Enable CachyOS repo"
 msgstr "启用 CachyOS 仓库"
 
-#: configure_gui.py:132
+#: configure_gui.py:143
 msgid "Editions (desktops and window managers)"
 msgstr "版本（桌面环境和窗口管理器）"
 
-#: configure_gui.py:137
+#: configure_gui.py:148
 msgid "Desktops"
 msgstr "桌面环境"
 
-#: configure_gui.py:142
+#: configure_gui.py:153
 msgid "Window managers"
 msgstr "窗口管理器"
 
-#: configure_gui.py:149
+#: configure_gui.py:160
 msgid ""
 "Tick what you want; each becomes a session you can pick at the SDDM login "
 "screen. Tick at least one."
@@ -314,65 +339,65 @@ msgstr ""
 "勾选所需项；每个版本都会成为一个会话，可在 SDDM 登录屏幕中选择。至少勾选一"
 "个。"
 
-#: configure_gui.py:162
+#: configure_gui.py:173
 msgid "Default session (boots first)"
 msgstr "默认会话（最先启动）"
 
-#: configure_gui.py:164
+#: configure_gui.py:175
 msgid "Which ticked edition the live ISO logs into first."
 msgstr "在 Live ISO 中最先启动的已勾选版本。"
 
-#: configure_gui.py:169
+#: configure_gui.py:180
 msgid "Advanced"
 msgstr "高级"
 
-#: configure_gui.py:172
+#: configure_gui.py:183
 msgid "Bump version before building"
 msgstr "构建前递增版本号"
 
-#: configure_gui.py:174
+#: configure_gui.py:185
 msgid "Clean pacman cache"
 msgstr "清理 pacman 缓存"
 
-#: configure_gui.py:176
+#: configure_gui.py:187
 msgid "Remove build folder after build"
 msgstr "构建后删除目录"
 
-#: configure_gui.py:191
+#: configure_gui.py:202
 msgid "Reset to defaults"
 msgstr "恢复默认值"
 
-#: configure_gui.py:193
+#: configure_gui.py:204
 msgid "Import build profile…"
 msgstr "导入构建配置…"
 
-#: configure_gui.py:197 extras_gui.py:90 packages_gui.py:109
+#: configure_gui.py:208 extras_gui.py:90 packages_gui.py:109
 msgid "Save & Continue →"
 msgstr "保存并继续 →"
 
-#: configure_gui.py:212
+#: configure_gui.py:223
 msgid "build.conf not found; fix the clone on the Pre-flight screen."
 msgstr "未找到 build.conf；请在预检页面修复克隆仓库。"
 
-#: configure_gui.py:335
+#: configure_gui.py:346
 msgid "Reset to defaults; click Save & Continue to apply."
 msgstr "已恢复默认值；点击“保存并继续 →”以应用。"
 
-#: configure_gui.py:340
+#: configure_gui.py:351
 msgid "Detecting…"
 msgstr "正在检测…"
 
-#: configure_gui.py:353
+#: configure_gui.py:364
 msgid "None found; sync repos first. Keeping the built-in list."
 msgstr "未找到内容；请先同步仓库。保留内置列表。"
 
-#: configure_gui.py:357
+#: configure_gui.py:368
 #, python-brace-format
 msgid "Found {count} kernel."
 msgid_plural "Found {count} kernels."
 msgstr[0] "找到 {count} 个内核。"
 
-#: configure_gui.py:367
+#: configure_gui.py:378
 msgid ""
 "CachyOS repo is disabled (Kiro's default); enable it to add the CachyOS-only "
 "kernels (eevdf, hardened, server, …)."
@@ -380,32 +405,32 @@ msgstr ""
 "CachyOS 仓库已禁用（Kiro 默认设置）；启用后可添加 CachyOS 专属内核（eevdf、"
 "hardened、server、…）。"
 
-#: configure_gui.py:372
+#: configure_gui.py:383
 msgid "Enabling CachyOS repo…"
 msgstr "正在启用 CachyOS 仓库…"
 
-#: configure_gui.py:382
+#: configure_gui.py:393
 msgid "CachyOS repo enabled; refreshing kernels…"
 msgstr "已启用 CachyOS 仓库；正在刷新内核…"
 
-#: configure_gui.py:385
+#: configure_gui.py:396
 #, python-brace-format
 msgid "Enabling CachyOS failed (exit {code})."
 msgstr "无法启用 CachyOS（退出代码 {code}）。"
 
-#: configure_gui.py:441
+#: configure_gui.py:452
 msgid "Tick at least one desktop or window manager; an ISO needs a session."
 msgstr "至少勾选一个桌面环境或窗口管理器；ISO 需要一个会话。"
 
-#: configure_gui.py:464
+#: configure_gui.py:483
 msgid "Import build profile"
 msgstr "导入构建配置"
 
-#: configure_gui.py:467
+#: configure_gui.py:486
 msgid "Kiro build profiles"
 msgstr "Kiro 构建配置"
 
-#: configure_gui.py:487
+#: configure_gui.py:507
 #, python-brace-format
 msgid ""
 "Imported profile; {count} package to remove. Review the settings, then click "
@@ -658,133 +683,133 @@ msgid "Imported app list; {count} app marked to add."
 msgid_plural "Imported app list; {count} apps marked to add."
 msgstr[0] "已导入列表；已勾选 {count} 个要添加的应用。"
 
-#: functions.py:960
+#: functions.py:988
 #, python-brace-format
 msgid "Estimated ISO size: about {size} GB."
 msgstr "预计 ISO 大小：约 {size} GB。"
 
-#: functions.py:961
+#: functions.py:989
 #, python-brace-format
 msgid ""
 "Estimated ISO size: about {size} GB ({saved} GB less than with every package "
 "ticked)."
 msgstr "预计 ISO 大小：约 {size} GB（比勾选全部软件包时少 {saved} GB）。"
 
-#: functions.py:1010
+#: functions.py:1038
 msgid "Editions"
 msgstr "版本"
 
-#: functions.py:1011
+#: functions.py:1039
 msgid "Default session"
 msgstr "默认会话"
 
-#: functions.py:1012
+#: functions.py:1040
 msgid "Kernel"
 msgstr "内核"
 
-#: functions.py:1154
+#: functions.py:1182
 msgid "Core"
 msgstr "核心"
 
-#: functions.py:1154
+#: functions.py:1182
 msgid "Frozen"
 msgstr "冻结"
 
-#: functions.py:1155
+#: functions.py:1183
 msgid "Comes back"
 msgstr "仍会保留"
 
-#: functions.py:1155
+#: functions.py:1183
 msgid "Pulled in"
 msgstr "被引入"
 
-#: functions.py:1156
+#: functions.py:1184
 msgid "Estimated ISO size"
 msgstr "预计 ISO 大小"
 
-#: functions.py:1158
+#: functions.py:1186
 msgid "Search packages or reasons..."
 msgstr "搜索软件包或原因…"
 
-#: functions.py:1164
+#: functions.py:1192
 msgid "Kiro ISO build summary"
 msgstr "Kiro ISO 构建摘要"
 
-#: functions.py:1165
+#: functions.py:1193
 msgid "What this build puts on the ISO, and why."
 msgstr "此次构建放入 ISO 的内容及原因。"
 
-#: functions.py:1168
+#: functions.py:1196
 msgid "This build"
 msgstr "此次构建"
 
-#: functions.py:1177
+#: functions.py:1205
 msgid ""
 "You unticked these and nothing else needs them, so they are not on the ISO."
 msgstr "你取消了勾选，且没有其他软件包需要它们，因此它们不在 ISO 中。"
 
-#: functions.py:1178
+#: functions.py:1206
 msgid "Nothing removed."
 msgstr "没有移除任何内容。"
 
-#: functions.py:1180
+#: functions.py:1208
 msgid "Comes back anyway"
 msgstr "仍会保留"
 
-#: functions.py:1181
+#: functions.py:1209
 msgid "You unticked these, but they still ship. The reason is on the right."
 msgstr "你取消了勾选，但它们仍会包含在内。原因在右侧。"
 
-#: functions.py:1182
+#: functions.py:1210
 msgid "Every unticked package is really gone."
 msgstr "每个取消勾选的软件包都已真正移除。"
 
-#: functions.py:1186
+#: functions.py:1214
 msgid "Pulled in by your choices"
 msgstr "因你的选择而引入"
 
-#: functions.py:1187
+#: functions.py:1215
 msgid ""
 "Dependencies of your editions, add-ons and optional apps that the core alone "
 "would not bring."
 msgstr "你的版本、附加组件和可选应用的依赖，仅靠核心不会引入。"
 
-#: functions.py:1190
+#: functions.py:1218
 msgid "Frozen, TIER 1"
 msgstr "冻结，TIER 1"
 
-#: functions.py:1191
+#: functions.py:1219
 msgid ""
 "Always ship. Removing any of these breaks the build, the live boot or the "
 "installer."
 msgstr "始终包含。移除其中任何一个都会破坏构建、Live 启动或安装程序。"
 
-#: functions.py:1194
+#: functions.py:1222
 msgid "Core, TIER 2"
 msgstr "核心，TIER 2"
 
-#: functions.py:1195
+#: functions.py:1223
 msgid "Always ship. The base of every Kiro system."
 msgstr "始终包含。每个 Kiro 系统的基础。"
 
-#: functions.py:1197
+#: functions.py:1225
 #, python-brace-format
 msgid "Generated {date} from {source}"
 msgstr "于 {date} 从 {source} 生成"
 
-#: functions.py:1436
+#: functions.py:1471
 msgid "Authentication required"
 msgstr "需要验证身份"
 
-#: functions.py:1437 preflight_gui.py:298
+#: functions.py:1472 preflight_gui.py:299
 msgid "Cancel"
 msgstr "取消"
 
-#: functions.py:1438
+#: functions.py:1473
 msgid "Authenticate"
 msgstr "验证"
 
-#: functions.py:1446
+#: functions.py:1481
 msgid "Enter your password"
 msgstr "输入密码"
 
@@ -1271,72 +1296,72 @@ msgstr "Kiro 应在哪里构建？"
 msgid "Browse…"
 msgstr "浏览…"
 
-#: preflight_gui.py:54
+#: preflight_gui.py:58
 msgid ""
 "The clone, the build files (kiro-build) and the finished ISO (kiro-Out) all "
 "live in this one folder."
 msgstr ""
 "克隆仓库、构建文件（kiro-build）和完成的 ISO（kiro-Out）都位于此文件夹中。"
 
-#: preflight_gui.py:62
+#: preflight_gui.py:66
 msgid "Then confirm the host is ready and fix anything red before building."
 msgstr "然后确认主机已准备就绪，并在构建前修复所有红色项目。"
 
-#: preflight_gui.py:68
+#: preflight_gui.py:72
 msgid "Re-check"
 msgstr "重新检查"
 
-#: preflight_gui.py:70
+#: preflight_gui.py:74
 msgid "Fix all"
 msgstr "全部修复"
 
-#: preflight_gui.py:84
+#: preflight_gui.py:88
 msgid "Fix log"
 msgstr "修复日志"
 
-#: preflight_gui.py:92
+#: preflight_gui.py:96
 msgid "Continue to Configure →"
 msgstr "继续配置 →"
 
-#: preflight_gui.py:107
+#: preflight_gui.py:111
 msgid "Running checks…"
 msgstr "正在运行检查…"
 
-#: preflight_gui.py:143
+#: preflight_gui.py:146
 #, python-brace-format
 msgid "Not found; will clone to {path}"
 msgstr "未找到；将克隆到 {path}"
 
-#: preflight_gui.py:147
+#: preflight_gui.py:150
 #, python-brace-format
 msgid "Choose where {repo} lives (or should be cloned)"
 msgstr "选择 {repo} 的位置（或克隆目标位置）"
 
-#: preflight_gui.py:163
+#: preflight_gui.py:164
 #, python-brace-format
 msgid "{repo} location set to {path}"
 msgstr "已将 {repo} 的位置设为 {path}"
 
-#: preflight_gui.py:167
+#: preflight_gui.py:168
 #, python-brace-format
 msgid "{path} already exists but is not a {repo} clone. Pick another folder."
 msgstr "{path} 已存在，但不是 {repo} 的克隆仓库。请选择其他文件夹。"
 
-#: preflight_gui.py:173
+#: preflight_gui.py:174
 #, python-brace-format
 msgid "{repo} location set to {path}; it will be cloned here."
 msgstr "已将 {repo} 的位置设为 {path}；将克隆到此处。"
 
-#: preflight_gui.py:217
+#: preflight_gui.py:218
 msgid "Fix"
 msgstr "修复"
 
-#: preflight_gui.py:294
+#: preflight_gui.py:295
 #, python-brace-format
 msgid "Update {repo} to the latest?"
 msgstr "将 {repo} 更新到最新版本吗？"
 
-#: preflight_gui.py:295
+#: preflight_gui.py:296
 msgid ""
 "The clone has local changes from building. They will be discarded and the "
 "repo reset to the latest. Your package selection, add-ons and build.conf are "
@@ -1345,7 +1370,7 @@ msgstr ""
 "克隆仓库包含本地构建更改。这些更改将被丢弃，仓库将重置为最新版本。你的软件包"
 "选择、附加应用和 build.conf 将保留。"
 
-#: preflight_gui.py:298
+#: preflight_gui.py:299
 msgid "Discard & update"
 msgstr "丢弃并更新"
 

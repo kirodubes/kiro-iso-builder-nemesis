@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-iso-builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 06:33+0100\n"
+"POT-Creation-Date: 2026-12-31 05:30+0100\n"
 "PO-Revision-Date: 2026-11-01 06:14+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -58,11 +58,11 @@ msgstr "Válaszolj a fordítás kérdésére (például y), majd nyomj Entert"
 msgid "Send"
 msgstr "Küldés"
 
-#: build_gui.py:108 configure_gui.py:195 extras_gui.py:88 packages_gui.py:107
+#: build_gui.py:108 configure_gui.py:206 extras_gui.py:88 packages_gui.py:107
 msgid "← Back"
 msgstr "← Vissza"
 
-#: build_gui.py:117 configure_gui.py:460
+#: build_gui.py:117 configure_gui.py:479
 #, python-brace-format
 msgid "{repo} clone not found; fix it on the Pre-flight screen."
 msgstr ""
@@ -177,11 +177,11 @@ msgstr "Tisztítás kész"
 msgid "Cleanup failed (exit {code})"
 msgstr "Tisztítási hiba (kilépési kód: {code})"
 
-#: build_gui.py:308 preflight_gui.py:330
+#: build_gui.py:308 preflight_gui.py:331
 msgid "Remove the leftover build folder?"
 msgstr "Eltávolítod a megmaradt fordítási mappát?"
 
-#: build_gui.py:309 preflight_gui.py:331
+#: build_gui.py:309 preflight_gui.py:332
 #, python-brace-format
 msgid ""
 "{path}{size}\n"
@@ -195,11 +195,11 @@ msgstr ""
 "fájlkezelőből nem távolíthatod el. Megtarthatod; a következő fordítás újra "
 "ezt a helyet használja."
 
-#: build_gui.py:312 preflight_gui.py:335
+#: build_gui.py:312 preflight_gui.py:336
 msgid "Keep"
 msgstr "Megtartás"
 
-#: build_gui.py:312 preflight_gui.py:335
+#: build_gui.py:312 preflight_gui.py:336
 msgid "Remove"
 msgstr "Eltávolítás"
 
@@ -225,7 +225,7 @@ msgstr "── A fordítási mappa eltávolítása sikertelen (kilépési kód: 
 msgid "Remove failed (exit {code})"
 msgstr "Eltávolítás sikertelen (kilépési kód: {code})"
 
-#: build_gui.py:333 functions.py:1154 functions.py:1176
+#: build_gui.py:333 functions.py:1182 functions.py:1204
 msgid "Removed"
 msgstr "Eltávolítva"
 
@@ -260,11 +260,37 @@ msgstr ""
 "Ezek a beállítások közvetlenül a build.conf fájlba kerülnek; a parancssori "
 "felület is ezt a fájlt használja."
 
-#: configure_gui.py:78 functions.py:1013
+#: configure_gui.py:79
+msgid "Everything"
+msgstr "Minden"
+
+#: configure_gui.py:79
+msgid "Keep my selection"
+msgstr "Kijelölésem megtartása"
+
+#: configure_gui.py:79
+msgid "Lean"
+msgstr "Karcsú"
+
+#: configure_gui.py:80
+msgid "Optional packages"
+msgstr "Opcionális csomagok"
+
+#: configure_gui.py:82
+msgid ""
+"Lean keeps your desktop, Firefox, VLC, printing, Bluetooth and the basic "
+"tools, and leaves the other optional packages out. You can still change "
+"every package on the next page."
+msgstr ""
+"A Karcsú megőrzi az asztali környezetet, a Firefoxot, a VLC-t, a nyomtatást, "
+"a Bluetoothot és az alapvető eszközöket, a többi opcionális csomagot pedig "
+"kihagyja. A következő oldalon továbbra is bármelyik csomag módosítható."
+
+#: configure_gui.py:89 functions.py:1041
 msgid "NVIDIA driver"
 msgstr "NVIDIA illesztőprogram"
 
-#: configure_gui.py:80
+#: configure_gui.py:91
 msgid ""
 "AMD / Intel / a VM (no NVIDIA card)? Pick 'none': no NVIDIA driver is baked "
 "in, and at boot choose the first entry, 'open source: AMD / Intel', which "
@@ -275,23 +301,23 @@ msgstr ""
 "első, 'open source: AMD / Intel' lehetőséget, amely letiltja az NVIDIA-t. A "
 "többi lehetőség a hozzá tartozó NVIDIA-illesztőprogramokat építi be."
 
-#: configure_gui.py:92
+#: configure_gui.py:103
 msgid "Kernel source"
 msgstr "Kernel forrása"
 
-#: configure_gui.py:100
+#: configure_gui.py:111
 msgid "First kernel (boots the live ISO)"
 msgstr "Első kernel (elindítja az élő ISO-t)"
 
-#: configure_gui.py:101
+#: configure_gui.py:112
 msgid "Second kernel (optional)"
 msgstr "Második kernel (nem kötelező)"
 
-#: configure_gui.py:104
+#: configure_gui.py:115
 msgid "Refresh kernels"
 msgstr "Kernelek frissítése"
 
-#: configure_gui.py:112
+#: configure_gui.py:123
 msgid ""
 "The list includes every kernel offered by the repos that has matching "
 "-headers (those headers are installed automatically for DKMS drivers). "
@@ -302,23 +328,23 @@ msgstr ""
 "telepíti a DKMS-illesztőprogramokhoz). Szűrj a fenti forrás szerint, és a "
 "kereséshez kezdj el gépelni a legördülő listában."
 
-#: configure_gui.py:122
+#: configure_gui.py:133
 msgid "Enable CachyOS repo"
 msgstr "CachyOS tároló engedélyezése"
 
-#: configure_gui.py:132
+#: configure_gui.py:143
 msgid "Editions (desktops and window managers)"
 msgstr "Kiadások (asztali környezetek és ablakkezelők)"
 
-#: configure_gui.py:137
+#: configure_gui.py:148
 msgid "Desktops"
 msgstr "Asztali környezetek"
 
-#: configure_gui.py:142
+#: configure_gui.py:153
 msgid "Window managers"
 msgstr "Ablakkezelők"
 
-#: configure_gui.py:149
+#: configure_gui.py:160
 msgid ""
 "Tick what you want; each becomes a session you can pick at the SDDM login "
 "screen. Tick at least one."
@@ -326,70 +352,70 @@ msgstr ""
 "Jelöld be, amit szeretnél; minden kiadás egy munkamenetként jelenik meg az "
 "SDDM bejelentkezési képernyőjén. Legalább egyet jelölj be."
 
-#: configure_gui.py:162
+#: configure_gui.py:173
 msgid "Default session (boots first)"
 msgstr "Alapértelmezett munkamenet (ez indul először)"
 
-#: configure_gui.py:164
+#: configure_gui.py:175
 msgid "Which ticked edition the live ISO logs into first."
 msgstr "A bejelölt kiadás, amely először indul el az élő ISO-ban."
 
-#: configure_gui.py:169
+#: configure_gui.py:180
 msgid "Advanced"
 msgstr "Speciális"
 
-#: configure_gui.py:172
+#: configure_gui.py:183
 msgid "Bump version before building"
 msgstr "Verzió növelése fordítás előtt"
 
-#: configure_gui.py:174
+#: configure_gui.py:185
 msgid "Clean pacman cache"
 msgstr "pacman-gyorsítótár törlése"
 
-#: configure_gui.py:176
+#: configure_gui.py:187
 msgid "Remove build folder after build"
 msgstr "Fordítási mappa eltávolítása utána"
 
-#: configure_gui.py:191
+#: configure_gui.py:202
 msgid "Reset to defaults"
 msgstr "Alapértékek visszaállítása"
 
-#: configure_gui.py:193
+#: configure_gui.py:204
 msgid "Import build profile…"
 msgstr "Fordítási profil importálása…"
 
-#: configure_gui.py:197 extras_gui.py:90 packages_gui.py:109
+#: configure_gui.py:208 extras_gui.py:90 packages_gui.py:109
 msgid "Save & Continue →"
 msgstr "Mentés és folytatás →"
 
-#: configure_gui.py:212
+#: configure_gui.py:223
 msgid "build.conf not found; fix the clone on the Pre-flight screen."
 msgstr ""
 "A build.conf nem található; javítsd a klónt az Előzetes ellenőrzés oldalon."
 
-#: configure_gui.py:335
+#: configure_gui.py:346
 msgid "Reset to defaults; click Save & Continue to apply."
 msgstr ""
 "Alapértelmezések visszaállítva; alkalmazásukhoz kattints a Mentés és "
 "folytatás gombra."
 
-#: configure_gui.py:340
+#: configure_gui.py:351
 msgid "Detecting…"
 msgstr "Észlelés…"
 
-#: configure_gui.py:353
+#: configure_gui.py:364
 msgid "None found; sync repos first. Keeping the built-in list."
 msgstr ""
 "Nincs találat; először szinkronizáld a tárolókat. A beépített lista marad."
 
-#: configure_gui.py:357
+#: configure_gui.py:368
 #, python-brace-format
 msgid "Found {count} kernel."
 msgid_plural "Found {count} kernels."
 msgstr[0] "{count} kernel található."
 msgstr[1] "{count} kernel található."
 
-#: configure_gui.py:367
+#: configure_gui.py:378
 msgid ""
 "CachyOS repo is disabled (Kiro's default); enable it to add the CachyOS-only "
 "kernels (eevdf, hardened, server, …)."
@@ -397,34 +423,34 @@ msgstr ""
 "A CachyOS tároló le van tiltva (ez a Kiro alapértelmezése); engedélyezd, "
 "hogy CachyOS-specifikus kerneleket adj hozzá (eevdf, hardened, server, …)."
 
-#: configure_gui.py:372
+#: configure_gui.py:383
 msgid "Enabling CachyOS repo…"
 msgstr "CachyOS tároló engedélyezése…"
 
-#: configure_gui.py:382
+#: configure_gui.py:393
 msgid "CachyOS repo enabled; refreshing kernels…"
 msgstr "CachyOS tároló engedélyezve; kernelek frissítése…"
 
-#: configure_gui.py:385
+#: configure_gui.py:396
 #, python-brace-format
 msgid "Enabling CachyOS failed (exit {code})."
 msgstr "Nem sikerült engedélyezni a CachyOS-t (kilépési kód: {code})."
 
-#: configure_gui.py:441
+#: configure_gui.py:452
 msgid "Tick at least one desktop or window manager; an ISO needs a session."
 msgstr ""
 "Jelölj be legalább egy asztali környezetet vagy ablakkezelőt; az ISO-nak "
 "szüksége van munkamenetre."
 
-#: configure_gui.py:464
+#: configure_gui.py:483
 msgid "Import build profile"
 msgstr "Fordítási profil importálása"
 
-#: configure_gui.py:467
+#: configure_gui.py:486
 msgid "Kiro build profiles"
 msgstr "Kiro fordítási profilok"
 
-#: configure_gui.py:487
+#: configure_gui.py:507
 #, python-brace-format
 msgid ""
 "Imported profile; {count} package to remove. Review the settings, then click "
@@ -701,12 +727,12 @@ msgid_plural "Imported app list; {count} apps marked to add."
 msgstr[0] "Lista importálva; {count} alkalmazás kijelölve hozzáadásra."
 msgstr[1] "Lista importálva; {count} alkalmazás kijelölve hozzáadásra."
 
-#: functions.py:960
+#: functions.py:988
 #, python-brace-format
 msgid "Estimated ISO size: about {size} GB."
 msgstr "Becsült ISO-méret: kb. {size} GB."
 
-#: functions.py:961
+#: functions.py:989
 #, python-brace-format
 msgid ""
 "Estimated ISO size: about {size} GB ({saved} GB less than with every package "
@@ -715,84 +741,84 @@ msgstr ""
 "Becsült ISO-méret: kb. {size} GB ({saved} GB-tal kevesebb, mint ha minden "
 "csomag be van jelölve)."
 
-#: functions.py:1010
+#: functions.py:1038
 msgid "Editions"
 msgstr "Kiadások"
 
-#: functions.py:1011
+#: functions.py:1039
 msgid "Default session"
 msgstr "Alapértelmezett munkamenet"
 
-#: functions.py:1012
+#: functions.py:1040
 msgid "Kernel"
 msgstr "Kernel"
 
-#: functions.py:1154
+#: functions.py:1182
 msgid "Core"
 msgstr "Alap"
 
-#: functions.py:1154
+#: functions.py:1182
 msgid "Frozen"
 msgstr "Rögzített"
 
-#: functions.py:1155
+#: functions.py:1183
 msgid "Comes back"
 msgstr "Visszakerül"
 
-#: functions.py:1155
+#: functions.py:1183
 msgid "Pulled in"
 msgstr "Behúzva"
 
-#: functions.py:1156
+#: functions.py:1184
 msgid "Estimated ISO size"
 msgstr "Becsült ISO-méret"
 
-#: functions.py:1158
+#: functions.py:1186
 msgid "Search packages or reasons..."
 msgstr "Csomagok vagy okok keresése…"
 
-#: functions.py:1164
+#: functions.py:1192
 msgid "Kiro ISO build summary"
 msgstr "Kiro ISO build összegzés"
 
-#: functions.py:1165
+#: functions.py:1193
 msgid "What this build puts on the ISO, and why."
 msgstr "Mit tesz ez a build az ISO-ra, és miért."
 
-#: functions.py:1168
+#: functions.py:1196
 msgid "This build"
 msgstr "Ez a build"
 
-#: functions.py:1177
+#: functions.py:1205
 msgid ""
 "You unticked these and nothing else needs them, so they are not on the ISO."
 msgstr ""
 "Ezeket kijelölés nélkül hagytad, és semmi más nem igényli őket, így "
 "nincsenek az ISO-n."
 
-#: functions.py:1178
+#: functions.py:1206
 msgid "Nothing removed."
 msgstr "Semmi sincs eltávolítva."
 
-#: functions.py:1180
+#: functions.py:1208
 msgid "Comes back anyway"
 msgstr "Mégis visszakerül"
 
-#: functions.py:1181
+#: functions.py:1209
 msgid "You unticked these, but they still ship. The reason is on the right."
 msgstr ""
 "Ezeket kijelölés nélkül hagytad, de mégis rákerülnek. Az ok jobb oldalon "
 "látható."
 
-#: functions.py:1182
+#: functions.py:1210
 msgid "Every unticked package is really gone."
 msgstr "Minden kijelöletlen csomag tényleg eltűnt."
 
-#: functions.py:1186
+#: functions.py:1214
 msgid "Pulled in by your choices"
 msgstr "A választásaid által behúzva"
 
-#: functions.py:1187
+#: functions.py:1215
 msgid ""
 "Dependencies of your editions, add-ons and optional apps that the core alone "
 "would not bring."
@@ -800,11 +826,11 @@ msgstr ""
 "A kiadásaid, kiegészítőid és opcionális alkalmazásaid függőségei, amelyeket "
 "az alap egymagában nem hozna."
 
-#: functions.py:1190
+#: functions.py:1218
 msgid "Frozen, TIER 1"
 msgstr "Rögzített, TIER 1"
 
-#: functions.py:1191
+#: functions.py:1219
 msgid ""
 "Always ship. Removing any of these breaks the build, the live boot or the "
 "installer."
@@ -812,32 +838,32 @@ msgstr ""
 "Mindig rákerülnek. Bármelyik eltávolítása tönkreteszi a buildet, az élő "
 "indítást vagy a telepítőt."
 
-#: functions.py:1194
+#: functions.py:1222
 msgid "Core, TIER 2"
 msgstr "Alap, TIER 2"
 
-#: functions.py:1195
+#: functions.py:1223
 msgid "Always ship. The base of every Kiro system."
 msgstr "Mindig rákerülnek. Minden Kiro rendszer alapja."
 
-#: functions.py:1197
+#: functions.py:1225
 #, python-brace-format
 msgid "Generated {date} from {source}"
 msgstr "Készült: {date}, forrás: {source}"
 
-#: functions.py:1436
+#: functions.py:1471
 msgid "Authentication required"
 msgstr "Hitelesítés szükséges"
 
-#: functions.py:1437 preflight_gui.py:298
+#: functions.py:1472 preflight_gui.py:299
 msgid "Cancel"
 msgstr "Mégse"
 
-#: functions.py:1438
+#: functions.py:1473
 msgid "Authenticate"
 msgstr "Hitelesítés"
 
-#: functions.py:1446
+#: functions.py:1481
 msgid "Enter your password"
 msgstr "Írd be a jelszavadat"
 
@@ -1349,7 +1375,7 @@ msgstr "Hol dolgozzon a Kiro?"
 msgid "Browse…"
 msgstr "Tallózás…"
 
-#: preflight_gui.py:54
+#: preflight_gui.py:58
 msgid ""
 "The clone, the build files (kiro-build) and the finished ISO (kiro-Out) all "
 "live in this one folder."
@@ -1357,68 +1383,68 @@ msgstr ""
 "A klón, a fordítási fájlok (kiro-build) és a kész ISO (kiro-Out) ebben a "
 "mappában találhatók."
 
-#: preflight_gui.py:62
+#: preflight_gui.py:66
 msgid "Then confirm the host is ready and fix anything red before building."
 msgstr ""
 "Ezután ellenőrizd, hogy a gazdagép készen áll-e, és a fordítás előtt javíts "
 "ki mindent, ami piros."
 
-#: preflight_gui.py:68
+#: preflight_gui.py:72
 msgid "Re-check"
 msgstr "Újraellenőrzés"
 
-#: preflight_gui.py:70
+#: preflight_gui.py:74
 msgid "Fix all"
 msgstr "Összes javítása"
 
-#: preflight_gui.py:84
+#: preflight_gui.py:88
 msgid "Fix log"
 msgstr "Javítási napló"
 
-#: preflight_gui.py:92
+#: preflight_gui.py:96
 msgid "Continue to Configure →"
 msgstr "Tovább a Beállításhoz →"
 
-#: preflight_gui.py:107
+#: preflight_gui.py:111
 msgid "Running checks…"
 msgstr "Ellenőrzések futtatása…"
 
-#: preflight_gui.py:143
+#: preflight_gui.py:146
 #, python-brace-format
 msgid "Not found; will clone to {path}"
 msgstr "Nem található; klónozás ide: {path}"
 
-#: preflight_gui.py:147
+#: preflight_gui.py:150
 #, python-brace-format
 msgid "Choose where {repo} lives (or should be cloned)"
 msgstr "Válaszd ki a(z) {repo} helyét (vagy a klónozás célmappáját)"
 
-#: preflight_gui.py:163
+#: preflight_gui.py:164
 #, python-brace-format
 msgid "{repo} location set to {path}"
 msgstr "A(z) {repo} helye beállítva: {path}"
 
-#: preflight_gui.py:167
+#: preflight_gui.py:168
 #, python-brace-format
 msgid "{path} already exists but is not a {repo} clone. Pick another folder."
 msgstr ""
 "A(z) {path} már létezik, de nem a(z) {repo} klónja. Válassz másik mappát."
 
-#: preflight_gui.py:173
+#: preflight_gui.py:174
 #, python-brace-format
 msgid "{repo} location set to {path}; it will be cloned here."
 msgstr "A(z) {repo} helye beállítva: {path}; ide kerül a klón."
 
-#: preflight_gui.py:217
+#: preflight_gui.py:218
 msgid "Fix"
 msgstr "Javítás"
 
-#: preflight_gui.py:294
+#: preflight_gui.py:295
 #, python-brace-format
 msgid "Update {repo} to the latest?"
 msgstr "Frissíted a(z) {repo} tárolót a legújabb verzióra?"
 
-#: preflight_gui.py:295
+#: preflight_gui.py:296
 msgid ""
 "The clone has local changes from building. They will be discarded and the "
 "repo reset to the latest. Your package selection, add-ons and build.conf are "
@@ -1428,7 +1454,7 @@ msgstr ""
 "pedig visszaáll a legújabb verzióra. A csomagválasztásod, extráid és "
 "build.conf fájlod megmarad."
 
-#: preflight_gui.py:298
+#: preflight_gui.py:299
 msgid "Discard & update"
 msgstr "Módosítások eldobása és frissítés"
 

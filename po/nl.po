@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-iso-builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 06:33+0100\n"
+"POT-Creation-Date: 2026-12-31 05:30+0100\n"
 "PO-Revision-Date: 2026-11-01 06:14+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -58,11 +58,11 @@ msgstr "Beantwoord een buildvraag (bijvoorbeeld y) en druk op Enter"
 msgid "Send"
 msgstr "Verzenden"
 
-#: build_gui.py:108 configure_gui.py:195 extras_gui.py:88 packages_gui.py:107
+#: build_gui.py:108 configure_gui.py:206 extras_gui.py:88 packages_gui.py:107
 msgid "← Back"
 msgstr "← Terug"
 
-#: build_gui.py:117 configure_gui.py:460
+#: build_gui.py:117 configure_gui.py:479
 #, python-brace-format
 msgid "{repo} clone not found; fix it on the Pre-flight screen."
 msgstr ""
@@ -177,11 +177,11 @@ msgstr "Opgeruimd"
 msgid "Cleanup failed (exit {code})"
 msgstr "Opruimen van aankoppelingen mislukt (afsluitcode {code})"
 
-#: build_gui.py:308 preflight_gui.py:330
+#: build_gui.py:308 preflight_gui.py:331
 msgid "Remove the leftover build folder?"
 msgstr "De overgebleven buildmap verwijderen?"
 
-#: build_gui.py:309 preflight_gui.py:331
+#: build_gui.py:309 preflight_gui.py:332
 #, python-brace-format
 msgid ""
 "{path}{size}\n"
@@ -193,11 +193,11 @@ msgstr ""
 "dus je kunt hem niet verwijderen via je bestandsbeheerder. Bewaren is prima; "
 "de volgende build gebruikt deze locatie opnieuw."
 
-#: build_gui.py:312 preflight_gui.py:335
+#: build_gui.py:312 preflight_gui.py:336
 msgid "Keep"
 msgstr "Behouden"
 
-#: build_gui.py:312 preflight_gui.py:335
+#: build_gui.py:312 preflight_gui.py:336
 msgid "Remove"
 msgstr "Verwijderen"
 
@@ -223,7 +223,7 @@ msgstr "── Verwijderen van buildmap mislukt (afsluitcode {code}) ──"
 msgid "Remove failed (exit {code})"
 msgstr "Verwijderen mislukt (afsluitcode {code})"
 
-#: build_gui.py:333 functions.py:1154 functions.py:1176
+#: build_gui.py:333 functions.py:1182 functions.py:1204
 msgid "Removed"
 msgstr "Verwijderd"
 
@@ -258,11 +258,37 @@ msgstr ""
 "Deze instellingen worden rechtstreeks naar build.conf geschreven; de CLI "
 "gebruikt hetzelfde bestand."
 
-#: configure_gui.py:78 functions.py:1013
+#: configure_gui.py:79
+msgid "Everything"
+msgstr "Alles"
+
+#: configure_gui.py:79
+msgid "Keep my selection"
+msgstr "Mijn selectie behouden"
+
+#: configure_gui.py:79
+msgid "Lean"
+msgstr "Compact"
+
+#: configure_gui.py:80
+msgid "Optional packages"
+msgstr "Optionele pakketten"
+
+#: configure_gui.py:82
+msgid ""
+"Lean keeps your desktop, Firefox, VLC, printing, Bluetooth and the basic "
+"tools, and leaves the other optional packages out. You can still change "
+"every package on the next page."
+msgstr ""
+"Compact houdt je desktop, Firefox, VLC, afdrukken, Bluetooth en de "
+"basistools, en laat de andere optionele pakketten weg. Op de volgende pagina "
+"kun je nog steeds elk pakket wijzigen."
+
+#: configure_gui.py:89 functions.py:1041
 msgid "NVIDIA driver"
 msgstr "NVIDIA-stuurprogramma"
 
-#: configure_gui.py:80
+#: configure_gui.py:91
 msgid ""
 "AMD / Intel / a VM (no NVIDIA card)? Pick 'none': no NVIDIA driver is baked "
 "in, and at boot choose the first entry, 'open source: AMD / Intel', which "
@@ -273,23 +299,23 @@ msgstr ""
 "source: AMD / Intel', die NVIDIA blokkeert. De andere opties nemen de "
 "bijbehorende NVIDIA-driver mee."
 
-#: configure_gui.py:92
+#: configure_gui.py:103
 msgid "Kernel source"
 msgstr "Kernelbron"
 
-#: configure_gui.py:100
+#: configure_gui.py:111
 msgid "First kernel (boots the live ISO)"
 msgstr "Eerste kernel (start de live-ISO op)"
 
-#: configure_gui.py:101
+#: configure_gui.py:112
 msgid "Second kernel (optional)"
 msgstr "Tweede kernel (optioneel)"
 
-#: configure_gui.py:104
+#: configure_gui.py:115
 msgid "Refresh kernels"
 msgstr "Kernels vernieuwen"
 
-#: configure_gui.py:112
+#: configure_gui.py:123
 msgid ""
 "The list includes every kernel offered by the repos that has matching "
 "-headers (those headers are installed automatically for DKMS drivers). "
@@ -300,23 +326,23 @@ msgstr ""
 "DKMS-stuurprogramma's). Filter hierboven op bron en typ in een keuzelijst om "
 "te zoeken."
 
-#: configure_gui.py:122
+#: configure_gui.py:133
 msgid "Enable CachyOS repo"
 msgstr "CachyOS-pakketbron inschakelen"
 
-#: configure_gui.py:132
+#: configure_gui.py:143
 msgid "Editions (desktops and window managers)"
 msgstr "Edities (desktopomgevingen en windowmanagers)"
 
-#: configure_gui.py:137
+#: configure_gui.py:148
 msgid "Desktops"
 msgstr "Desktopomgevingen"
 
-#: configure_gui.py:142
+#: configure_gui.py:153
 msgid "Window managers"
 msgstr "Windowmanagers"
 
-#: configure_gui.py:149
+#: configure_gui.py:160
 msgid ""
 "Tick what you want; each becomes a session you can pick at the SDDM login "
 "screen. Tick at least one."
@@ -324,70 +350,70 @@ msgstr ""
 "Vink aan wat je wilt; elke editie wordt een sessie die je kunt kiezen op het "
 "SDDM-aanmeldscherm. Vink er minstens één aan."
 
-#: configure_gui.py:162
+#: configure_gui.py:173
 msgid "Default session (boots first)"
 msgstr "Standaardsessie (start als eerste)"
 
-#: configure_gui.py:164
+#: configure_gui.py:175
 msgid "Which ticked edition the live ISO logs into first."
 msgstr "Welke aangevinkte editie de live-ISO als eerste start."
 
-#: configure_gui.py:169
+#: configure_gui.py:180
 msgid "Advanced"
 msgstr "Geavanceerd"
 
-#: configure_gui.py:172
+#: configure_gui.py:183
 msgid "Bump version before building"
 msgstr "Versie verhogen vóór het bouwen"
 
-#: configure_gui.py:174
+#: configure_gui.py:185
 msgid "Clean pacman cache"
 msgstr "pacman-cache opschonen"
 
-#: configure_gui.py:176
+#: configure_gui.py:187
 msgid "Remove build folder after build"
 msgstr "Buildmap verwijderen na het bouwen"
 
-#: configure_gui.py:191
+#: configure_gui.py:202
 msgid "Reset to defaults"
 msgstr "Standaardwaarden herstellen"
 
-#: configure_gui.py:193
+#: configure_gui.py:204
 msgid "Import build profile…"
 msgstr "Buildprofiel importeren…"
 
-#: configure_gui.py:197 extras_gui.py:90 packages_gui.py:109
+#: configure_gui.py:208 extras_gui.py:90 packages_gui.py:109
 msgid "Save & Continue →"
 msgstr "Opslaan en doorgaan →"
 
-#: configure_gui.py:212
+#: configure_gui.py:223
 msgid "build.conf not found; fix the clone on the Pre-flight screen."
 msgstr ""
 "build.conf niet gevonden; herstel de kloon op het scherm Voorbereiding."
 
-#: configure_gui.py:335
+#: configure_gui.py:346
 msgid "Reset to defaults; click Save & Continue to apply."
 msgstr ""
 "Standaardwaarden hersteld; klik op Opslaan en doorgaan om ze toe te passen."
 
-#: configure_gui.py:340
+#: configure_gui.py:351
 msgid "Detecting…"
 msgstr "Detecteren…"
 
-#: configure_gui.py:353
+#: configure_gui.py:364
 msgid "None found; sync repos first. Keeping the built-in list."
 msgstr ""
 "Niets gevonden; synchroniseer eerst de pakketbronnen. De ingebouwde lijst "
 "blijft behouden."
 
-#: configure_gui.py:357
+#: configure_gui.py:368
 #, python-brace-format
 msgid "Found {count} kernel."
 msgid_plural "Found {count} kernels."
 msgstr[0] "{count} kernel gevonden."
 msgstr[1] "{count} kernels gevonden."
 
-#: configure_gui.py:367
+#: configure_gui.py:378
 msgid ""
 "CachyOS repo is disabled (Kiro's default); enable it to add the CachyOS-only "
 "kernels (eevdf, hardened, server, …)."
@@ -396,34 +422,34 @@ msgstr ""
 "in om de alleen door CachyOS aangeboden kernels toe te voegen (eevdf, "
 "hardened, server, …)."
 
-#: configure_gui.py:372
+#: configure_gui.py:383
 msgid "Enabling CachyOS repo…"
 msgstr "CachyOS-pakketbron inschakelen…"
 
-#: configure_gui.py:382
+#: configure_gui.py:393
 msgid "CachyOS repo enabled; refreshing kernels…"
 msgstr "CachyOS-pakketbron ingeschakeld; kernels vernieuwen…"
 
-#: configure_gui.py:385
+#: configure_gui.py:396
 #, python-brace-format
 msgid "Enabling CachyOS failed (exit {code})."
 msgstr "Inschakelen van de CachyOS-pakketbron mislukt (afsluitcode {code})."
 
-#: configure_gui.py:441
+#: configure_gui.py:452
 msgid "Tick at least one desktop or window manager; an ISO needs a session."
 msgstr ""
 "Vink minstens één desktopomgeving of windowmanager aan; een ISO heeft een "
 "sessie nodig."
 
-#: configure_gui.py:464
+#: configure_gui.py:483
 msgid "Import build profile"
 msgstr "Buildprofiel importeren"
 
-#: configure_gui.py:467
+#: configure_gui.py:486
 msgid "Kiro build profiles"
 msgstr "Kiro-buildprofielen"
 
-#: configure_gui.py:487
+#: configure_gui.py:507
 #, python-brace-format
 msgid ""
 "Imported profile; {count} package to remove. Review the settings, then click "
@@ -699,12 +725,12 @@ msgid_plural "Imported app list; {count} apps marked to add."
 msgstr[0] "Applijst geïmporteerd; {count} app gemarkeerd om toe te voegen."
 msgstr[1] "Applijst geïmporteerd; {count} apps gemarkeerd om toe te voegen."
 
-#: functions.py:960
+#: functions.py:988
 #, python-brace-format
 msgid "Estimated ISO size: about {size} GB."
 msgstr "Geschatte ISO-grootte: ongeveer {size} GB."
 
-#: functions.py:961
+#: functions.py:989
 #, python-brace-format
 msgid ""
 "Estimated ISO size: about {size} GB ({saved} GB less than with every package "
@@ -713,83 +739,83 @@ msgstr ""
 "Geschatte ISO-grootte: ongeveer {size} GB ({saved} GB minder dan met elk "
 "pakket aangevinkt)."
 
-#: functions.py:1010
+#: functions.py:1038
 msgid "Editions"
 msgstr "Edities"
 
-#: functions.py:1011
+#: functions.py:1039
 msgid "Default session"
 msgstr "Standaardsessie"
 
-#: functions.py:1012
+#: functions.py:1040
 msgid "Kernel"
 msgstr "Kernel"
 
-#: functions.py:1154
+#: functions.py:1182
 msgid "Core"
 msgstr "Basis"
 
-#: functions.py:1154
+#: functions.py:1182
 msgid "Frozen"
 msgstr "Bevroren"
 
-#: functions.py:1155
+#: functions.py:1183
 msgid "Comes back"
 msgstr "Komt terug"
 
-#: functions.py:1155
+#: functions.py:1183
 msgid "Pulled in"
 msgstr "Meegetrokken"
 
-#: functions.py:1156
+#: functions.py:1184
 msgid "Estimated ISO size"
 msgstr "Geschatte ISO-grootte"
 
-#: functions.py:1158
+#: functions.py:1186
 msgid "Search packages or reasons..."
 msgstr "Pakketten of redenen zoeken…"
 
-#: functions.py:1164
+#: functions.py:1192
 msgid "Kiro ISO build summary"
 msgstr "Samenvatting van de Kiro ISO-build"
 
-#: functions.py:1165
+#: functions.py:1193
 msgid "What this build puts on the ISO, and why."
 msgstr "Wat deze build op de ISO zet, en waarom."
 
-#: functions.py:1168
+#: functions.py:1196
 msgid "This build"
 msgstr "Deze build"
 
-#: functions.py:1177
+#: functions.py:1205
 msgid ""
 "You unticked these and nothing else needs them, so they are not on the ISO."
 msgstr ""
 "Je hebt deze uitgevinkt en niets anders heeft ze nodig, dus staan ze niet op "
 "de ISO."
 
-#: functions.py:1178
+#: functions.py:1206
 msgid "Nothing removed."
 msgstr "Niets verwijderd."
 
-#: functions.py:1180
+#: functions.py:1208
 msgid "Comes back anyway"
 msgstr "Komt toch terug"
 
-#: functions.py:1181
+#: functions.py:1209
 msgid "You unticked these, but they still ship. The reason is on the right."
 msgstr ""
 "Je hebt deze uitgevinkt, maar ze komen toch mee. De reden staat rechts."
 
-#: functions.py:1182
+#: functions.py:1210
 msgid "Every unticked package is really gone."
 msgstr "Elk uitgevinkt pakket is echt weg."
 
-#: functions.py:1186
+#: functions.py:1214
 msgid "Pulled in by your choices"
 msgstr "Meegetrokken door je keuzes"
 
-#: functions.py:1187
+#: functions.py:1215
 msgid ""
 "Dependencies of your editions, add-ons and optional apps that the core alone "
 "would not bring."
@@ -797,11 +823,11 @@ msgstr ""
 "Afhankelijkheden van je edities, add-ons en optionele apps die de basis "
 "alleen niet zou meebrengen."
 
-#: functions.py:1190
+#: functions.py:1218
 msgid "Frozen, TIER 1"
 msgstr "Bevroren, TIER 1"
 
-#: functions.py:1191
+#: functions.py:1219
 msgid ""
 "Always ship. Removing any of these breaks the build, the live boot or the "
 "installer."
@@ -809,32 +835,32 @@ msgstr ""
 "Komen altijd mee. Eén ervan weghalen breekt de build, de live-boot of het "
 "installatieprogramma."
 
-#: functions.py:1194
+#: functions.py:1222
 msgid "Core, TIER 2"
 msgstr "Basis, TIER 2"
 
-#: functions.py:1195
+#: functions.py:1223
 msgid "Always ship. The base of every Kiro system."
 msgstr "Komen altijd mee. De basis van elk Kiro-systeem."
 
-#: functions.py:1197
+#: functions.py:1225
 #, python-brace-format
 msgid "Generated {date} from {source}"
 msgstr "Gemaakt op {date} uit {source}"
 
-#: functions.py:1436
+#: functions.py:1471
 msgid "Authentication required"
 msgstr "Authenticatie vereist"
 
-#: functions.py:1437 preflight_gui.py:298
+#: functions.py:1472 preflight_gui.py:299
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: functions.py:1438
+#: functions.py:1473
 msgid "Authenticate"
 msgstr "Authenticeren"
 
-#: functions.py:1446
+#: functions.py:1481
 msgid "Enter your password"
 msgstr "Voer je wachtwoord in"
 
@@ -1352,7 +1378,7 @@ msgstr "Waar moet Kiro bouwen?"
 msgid "Browse…"
 msgstr "Bladeren…"
 
-#: preflight_gui.py:54
+#: preflight_gui.py:58
 msgid ""
 "The clone, the build files (kiro-build) and the finished ISO (kiro-Out) all "
 "live in this one folder."
@@ -1360,67 +1386,67 @@ msgstr ""
 "De kloon, de buildbestanden (kiro-build) en de voltooide ISO (kiro-Out) "
 "staan allemaal in deze map."
 
-#: preflight_gui.py:62
+#: preflight_gui.py:66
 msgid "Then confirm the host is ready and fix anything red before building."
 msgstr ""
 "Controleer daarna of de host klaar is en los rode punten op voordat je bouwt."
 
-#: preflight_gui.py:68
+#: preflight_gui.py:72
 msgid "Re-check"
 msgstr "Opnieuw controleren"
 
-#: preflight_gui.py:70
+#: preflight_gui.py:74
 msgid "Fix all"
 msgstr "Alles herstellen"
 
-#: preflight_gui.py:84
+#: preflight_gui.py:88
 msgid "Fix log"
 msgstr "Herstellog"
 
-#: preflight_gui.py:92
+#: preflight_gui.py:96
 msgid "Continue to Configure →"
 msgstr "Doorgaan naar Configureren →"
 
-#: preflight_gui.py:107
+#: preflight_gui.py:111
 msgid "Running checks…"
 msgstr "Controles uitvoeren…"
 
-#: preflight_gui.py:143
+#: preflight_gui.py:146
 #, python-brace-format
 msgid "Not found; will clone to {path}"
 msgstr "Niet gevonden; wordt gekloond naar {path}"
 
-#: preflight_gui.py:147
+#: preflight_gui.py:150
 #, python-brace-format
 msgid "Choose where {repo} lives (or should be cloned)"
 msgstr "Kies waar {repo} staat (of moet worden gekloond)"
 
-#: preflight_gui.py:163
+#: preflight_gui.py:164
 #, python-brace-format
 msgid "{repo} location set to {path}"
 msgstr "Locatie van {repo} ingesteld op {path}"
 
-#: preflight_gui.py:167
+#: preflight_gui.py:168
 #, python-brace-format
 msgid "{path} already exists but is not a {repo} clone. Pick another folder."
 msgstr "{path} bestaat al, maar is geen {repo}-kloon. Kies een andere map."
 
-#: preflight_gui.py:173
+#: preflight_gui.py:174
 #, python-brace-format
 msgid "{repo} location set to {path}; it will be cloned here."
 msgstr ""
 "Locatie van {repo} ingesteld op {path}; de kloon wordt hier aangemaakt."
 
-#: preflight_gui.py:217
+#: preflight_gui.py:218
 msgid "Fix"
 msgstr "Fix"
 
-#: preflight_gui.py:294
+#: preflight_gui.py:295
 #, python-brace-format
 msgid "Update {repo} to the latest?"
 msgstr "{repo} bijwerken naar de nieuwste versie?"
 
-#: preflight_gui.py:295
+#: preflight_gui.py:296
 msgid ""
 "The clone has local changes from building. They will be discarded and the "
 "repo reset to the latest. Your package selection, add-ons and build.conf are "
@@ -1430,7 +1456,7 @@ msgstr ""
 "de repo wordt teruggezet naar de nieuwste versie. Je pakketselectie, add-ons "
 "en build.conf blijven behouden."
 
-#: preflight_gui.py:298
+#: preflight_gui.py:299
 msgid "Discard & update"
 msgstr "Wijzigingen weggooien en bijwerken"
 

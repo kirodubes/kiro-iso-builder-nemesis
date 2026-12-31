@@ -209,7 +209,7 @@ class BuildScreen:
         self.progress.set_text(_("Starting…"))
         self._log(_("── Starting build ──"))
         fn.run_in_pty(
-            ["bash", str(script)], str(fn.BUILD_SCRIPTS),
+            fn.low_priority(["bash", str(script)]), str(fn.BUILD_SCRIPTS),
             self._on_line, self._on_done,
             lambda prompt: fn.ask_password(self.window, prompt),
             on_start=self._on_proc,

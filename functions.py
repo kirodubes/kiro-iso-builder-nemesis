@@ -840,6 +840,31 @@ def always_shipped(row_pkgs, editions):
     return kept_packages(set(row_pkgs), editions)
 
 
+# What the Lean choice on Configure keeps of TIER 3; everything else there is left out, new packages included.
+# `most` is the PAGER and `bat` an alias in Kiro's shell config; yad and zenity draw dialogs for scripts.
+LEAN_KEEP = frozenset("""
+    ananicy-cpp cachyos-ananicy-rules-git firewalld firewall-config tuned tuned-ppd
+    adw-gtk-theme celestial-dawn
+    firefox vlc vlc-plugins-base vlc-plugins-extra vlc-plugins-video-output
+    variety kiro-variety-config kiro-atelier-wallpapers
+    evince file-roller galculator gnome-disk-utility gnome-screenshot
+    bat btop most
+    hwinfo inxi lm_sensors lshw pciutils
+    onboard
+    blueberry bluez bluez-libs bluez-utils
+    cups cups-filters cups-pdf ghostscript gsfonts gutenprint simple-scan system-config-printer
+    timeshift
+    pacman-contrib pamac-aur python-pywal16 rate-mirrors time
+    7zip unace unrar unzip
+    arandr laptop-detect lsb-release plocate yad zenity
+""".split())
+
+
+def lean_excludes():
+    """The TIER 3 packages the Lean choice leaves out; an edition's own extras stay."""
+    return {p for _c, pkgs in read_tier3() for p in pkgs} - LEAN_KEEP
+
+
 def package_rows(editions):
     """[(category, [pkg, ...])] for the Packages page: optional edition sections, then TIER 3.
 
@@ -1325,6 +1350,13 @@ def _child_make_ctty(slave_fd):
         fcntl.ioctl(slave_fd, termios.TIOCSCTTY, 0)
     except OSError:
         pass
+
+
+def low_priority(argv):
+    """argv at the lowest CPU priority: full speed on an idle PC, but the desktop goes first."""
+    # mksquashfs takes every core whatever MAKEFLAGS says. sudo and mkarchiso inherit the nice value.
+    # nice adds to the current value (ananicy may have raised the app), so 39 reaches the maximum, 19, from anywhere.
+    return ["nice", "-n", "39", *argv]
 
 
 def run_in_pty(argv, cwd, on_line, on_done, ask_password, on_start=None):
