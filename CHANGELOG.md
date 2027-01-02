@@ -4,6 +4,18 @@
 
 ---
 
+## 2027.01.02
+
+### What Changed
+- **The password window of the build speaks your language.** Its sentence was always in English, also in a translated app.
+
+### Technical Details
+- The text in `run_in_pty()` was not wrapped in `_()`. One new text, translated in all 13 languages.
+- Tested in QEMU in Dutch and Japanese, with the real window and a stand-in for the sudo question.
+
+### Files Modified
+- `functions.py`, `po/`, `locale/`, `CHANGELOG.md`
+
 ## 2026.12.31
 
 ### What Changed

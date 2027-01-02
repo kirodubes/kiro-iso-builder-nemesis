@@ -1421,7 +1421,7 @@ def run_in_pty(argv, cwd, on_line, on_done, ask_password, on_start=None):
                 buf += data
                 # prompt detected: matched text with no trailing newline = awaiting input
                 if _PROMPT_RE.search(buf) and not buf.endswith(b"\n"):
-                    pw = ask_password("Enter your password to continue the build (sudo).")
+                    pw = ask_password(_("Enter your password to continue the build (sudo)."))
                     if pw is None:
                         proc.terminate()
                         buf = b""

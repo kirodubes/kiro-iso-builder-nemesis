@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-iso-builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:30+0100\n"
+"POT-Creation-Date: 2027-01-02 13:35+0100\n"
 "PO-Revision-Date: 2026-11-01 06:14+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -221,7 +221,7 @@ msgstr "── ビルドフォルダーを削除できませんでした（終�
 msgid "Remove failed (exit {code})"
 msgstr "削除に失敗しました（終了コード {code}）"
 
-#: build_gui.py:333 functions.py:1182 functions.py:1204
+#: build_gui.py:333 functions.py:1190 functions.py:1212
 msgid "Removed"
 msgstr "削除しました"
 
@@ -282,7 +282,7 @@ msgstr ""
 "残し、それ以外のオプションパッケージを省きます。次のページでは、引き続きすべ"
 "てのパッケージを変更できます。"
 
-#: configure_gui.py:89 functions.py:1041
+#: configure_gui.py:89 functions.py:1049
 msgid "NVIDIA driver"
 msgstr "NVIDIA ドライバー"
 
@@ -714,12 +714,12 @@ msgid_plural "Imported app list; {count} apps marked to add."
 msgstr[0] ""
 "一覧をインポートしました。{count} 個のアプリを追加対象に選択しました。"
 
-#: functions.py:988
+#: functions.py:996
 #, python-brace-format
 msgid "Estimated ISO size: about {size} GB."
 msgstr "推定 ISO サイズ: 約 {size} GB。"
 
-#: functions.py:989
+#: functions.py:997
 #, python-brace-format
 msgid ""
 "Estimated ISO size: about {size} GB ({saved} GB less than with every package "
@@ -728,80 +728,80 @@ msgstr ""
 "推定 ISO サイズ: 約 {size} GB（すべてのパッケージにチェックを入れた場合より "
 "{saved} GB 少ない）。"
 
-#: functions.py:1038
+#: functions.py:1046
 msgid "Editions"
 msgstr "エディション"
 
-#: functions.py:1039
+#: functions.py:1047
 msgid "Default session"
 msgstr "既定のセッション"
 
-#: functions.py:1040
+#: functions.py:1048
 msgid "Kernel"
 msgstr "カーネル"
 
-#: functions.py:1182
+#: functions.py:1190
 msgid "Core"
 msgstr "コア"
 
-#: functions.py:1182
+#: functions.py:1190
 msgid "Frozen"
 msgstr "固定"
 
-#: functions.py:1183
+#: functions.py:1191
 msgid "Comes back"
 msgstr "戻るもの"
 
-#: functions.py:1183
+#: functions.py:1191
 msgid "Pulled in"
 msgstr "追加で入るもの"
 
-#: functions.py:1184
+#: functions.py:1192
 msgid "Estimated ISO size"
 msgstr "推定 ISO サイズ"
 
-#: functions.py:1186
+#: functions.py:1194
 msgid "Search packages or reasons..."
 msgstr "パッケージや理由を検索…"
 
-#: functions.py:1192
+#: functions.py:1200
 msgid "Kiro ISO build summary"
 msgstr "Kiro ISO ビルドの概要"
 
-#: functions.py:1193
+#: functions.py:1201
 msgid "What this build puts on the ISO, and why."
 msgstr "このビルドが ISO に入れるものとその理由。"
 
-#: functions.py:1196
+#: functions.py:1204
 msgid "This build"
 msgstr "このビルド"
 
-#: functions.py:1205
+#: functions.py:1213
 msgid ""
 "You unticked these and nothing else needs them, so they are not on the ISO."
 msgstr "選択を外し、ほかに必要とするものもないため、ISO には入りません。"
 
-#: functions.py:1206
+#: functions.py:1214
 msgid "Nothing removed."
 msgstr "削除されたものはありません。"
 
-#: functions.py:1208
+#: functions.py:1216
 msgid "Comes back anyway"
 msgstr "それでも戻るもの"
 
-#: functions.py:1209
+#: functions.py:1217
 msgid "You unticked these, but they still ship. The reason is on the right."
 msgstr "選択を外しましたが、それでも ISO に入ります。理由は右側にあります。"
 
-#: functions.py:1210
+#: functions.py:1218
 msgid "Every unticked package is really gone."
 msgstr "選択を外したパッケージはすべて本当に削除されています。"
 
-#: functions.py:1214
+#: functions.py:1222
 msgid "Pulled in by your choices"
 msgstr "選択によって追加で入るもの"
 
-#: functions.py:1215
+#: functions.py:1223
 msgid ""
 "Dependencies of your editions, add-ons and optional apps that the core alone "
 "would not bring."
@@ -809,11 +809,11 @@ msgstr ""
 "コアだけでは入らない、エディション・アドオン・オプションアプリの依存パッケー"
 "ジです。"
 
-#: functions.py:1218
+#: functions.py:1226
 msgid "Frozen, TIER 1"
 msgstr "固定、TIER 1"
 
-#: functions.py:1219
+#: functions.py:1227
 msgid ""
 "Always ship. Removing any of these breaks the build, the live boot or the "
 "installer."
@@ -821,32 +821,36 @@ msgstr ""
 "常に入ります。どれかを削除すると、ビルド、ライブ起動、またはインストーラーが"
 "壊れます。"
 
-#: functions.py:1222
+#: functions.py:1230
 msgid "Core, TIER 2"
 msgstr "コア、TIER 2"
 
-#: functions.py:1223
+#: functions.py:1231
 msgid "Always ship. The base of every Kiro system."
 msgstr "常に入ります。すべての Kiro システムの土台です。"
 
-#: functions.py:1225
+#: functions.py:1233
 #, python-brace-format
 msgid "Generated {date} from {source}"
 msgstr "{date} に {source} から生成"
 
-#: functions.py:1471
+#: functions.py:1424
+msgid "Enter your password to continue the build (sudo)."
+msgstr "ビルドを続行するには、パスワードを入力してください (sudo)。"
+
+#: functions.py:1479
 msgid "Authentication required"
 msgstr "認証が必要です"
 
-#: functions.py:1472 preflight_gui.py:299
+#: functions.py:1480 preflight_gui.py:299
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: functions.py:1473
+#: functions.py:1481
 msgid "Authenticate"
 msgstr "認証"
 
-#: functions.py:1481
+#: functions.py:1489
 msgid "Enter your password"
 msgstr "パスワードを入力"
 

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-iso-builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:30+0100\n"
+"POT-Creation-Date: 2027-01-02 13:35+0100\n"
 "PO-Revision-Date: 2026-11-01 06:14+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -223,7 +223,7 @@ msgstr "── Verwijderen van buildmap mislukt (afsluitcode {code}) ──"
 msgid "Remove failed (exit {code})"
 msgstr "Verwijderen mislukt (afsluitcode {code})"
 
-#: build_gui.py:333 functions.py:1182 functions.py:1204
+#: build_gui.py:333 functions.py:1190 functions.py:1212
 msgid "Removed"
 msgstr "Verwijderd"
 
@@ -284,7 +284,7 @@ msgstr ""
 "basistools, en laat de andere optionele pakketten weg. Op de volgende pagina "
 "kun je nog steeds elk pakket wijzigen."
 
-#: configure_gui.py:89 functions.py:1041
+#: configure_gui.py:89 functions.py:1049
 msgid "NVIDIA driver"
 msgstr "NVIDIA-stuurprogramma"
 
@@ -725,12 +725,12 @@ msgid_plural "Imported app list; {count} apps marked to add."
 msgstr[0] "Applijst geïmporteerd; {count} app gemarkeerd om toe te voegen."
 msgstr[1] "Applijst geïmporteerd; {count} apps gemarkeerd om toe te voegen."
 
-#: functions.py:988
+#: functions.py:996
 #, python-brace-format
 msgid "Estimated ISO size: about {size} GB."
 msgstr "Geschatte ISO-grootte: ongeveer {size} GB."
 
-#: functions.py:989
+#: functions.py:997
 #, python-brace-format
 msgid ""
 "Estimated ISO size: about {size} GB ({saved} GB less than with every package "
@@ -739,83 +739,83 @@ msgstr ""
 "Geschatte ISO-grootte: ongeveer {size} GB ({saved} GB minder dan met elk "
 "pakket aangevinkt)."
 
-#: functions.py:1038
+#: functions.py:1046
 msgid "Editions"
 msgstr "Edities"
 
-#: functions.py:1039
+#: functions.py:1047
 msgid "Default session"
 msgstr "Standaardsessie"
 
-#: functions.py:1040
+#: functions.py:1048
 msgid "Kernel"
 msgstr "Kernel"
 
-#: functions.py:1182
+#: functions.py:1190
 msgid "Core"
 msgstr "Basis"
 
-#: functions.py:1182
+#: functions.py:1190
 msgid "Frozen"
 msgstr "Bevroren"
 
-#: functions.py:1183
+#: functions.py:1191
 msgid "Comes back"
 msgstr "Komt terug"
 
-#: functions.py:1183
+#: functions.py:1191
 msgid "Pulled in"
 msgstr "Meegetrokken"
 
-#: functions.py:1184
+#: functions.py:1192
 msgid "Estimated ISO size"
 msgstr "Geschatte ISO-grootte"
 
-#: functions.py:1186
+#: functions.py:1194
 msgid "Search packages or reasons..."
 msgstr "Pakketten of redenen zoeken…"
 
-#: functions.py:1192
+#: functions.py:1200
 msgid "Kiro ISO build summary"
 msgstr "Samenvatting van de Kiro ISO-build"
 
-#: functions.py:1193
+#: functions.py:1201
 msgid "What this build puts on the ISO, and why."
 msgstr "Wat deze build op de ISO zet, en waarom."
 
-#: functions.py:1196
+#: functions.py:1204
 msgid "This build"
 msgstr "Deze build"
 
-#: functions.py:1205
+#: functions.py:1213
 msgid ""
 "You unticked these and nothing else needs them, so they are not on the ISO."
 msgstr ""
 "Je hebt deze uitgevinkt en niets anders heeft ze nodig, dus staan ze niet op "
 "de ISO."
 
-#: functions.py:1206
+#: functions.py:1214
 msgid "Nothing removed."
 msgstr "Niets verwijderd."
 
-#: functions.py:1208
+#: functions.py:1216
 msgid "Comes back anyway"
 msgstr "Komt toch terug"
 
-#: functions.py:1209
+#: functions.py:1217
 msgid "You unticked these, but they still ship. The reason is on the right."
 msgstr ""
 "Je hebt deze uitgevinkt, maar ze komen toch mee. De reden staat rechts."
 
-#: functions.py:1210
+#: functions.py:1218
 msgid "Every unticked package is really gone."
 msgstr "Elk uitgevinkt pakket is echt weg."
 
-#: functions.py:1214
+#: functions.py:1222
 msgid "Pulled in by your choices"
 msgstr "Meegetrokken door je keuzes"
 
-#: functions.py:1215
+#: functions.py:1223
 msgid ""
 "Dependencies of your editions, add-ons and optional apps that the core alone "
 "would not bring."
@@ -823,11 +823,11 @@ msgstr ""
 "Afhankelijkheden van je edities, add-ons en optionele apps die de basis "
 "alleen niet zou meebrengen."
 
-#: functions.py:1218
+#: functions.py:1226
 msgid "Frozen, TIER 1"
 msgstr "Bevroren, TIER 1"
 
-#: functions.py:1219
+#: functions.py:1227
 msgid ""
 "Always ship. Removing any of these breaks the build, the live boot or the "
 "installer."
@@ -835,32 +835,36 @@ msgstr ""
 "Komen altijd mee. Eén ervan weghalen breekt de build, de live-boot of het "
 "installatieprogramma."
 
-#: functions.py:1222
+#: functions.py:1230
 msgid "Core, TIER 2"
 msgstr "Basis, TIER 2"
 
-#: functions.py:1223
+#: functions.py:1231
 msgid "Always ship. The base of every Kiro system."
 msgstr "Komen altijd mee. De basis van elk Kiro-systeem."
 
-#: functions.py:1225
+#: functions.py:1233
 #, python-brace-format
 msgid "Generated {date} from {source}"
 msgstr "Gemaakt op {date} uit {source}"
 
-#: functions.py:1471
+#: functions.py:1424
+msgid "Enter your password to continue the build (sudo)."
+msgstr "Voer je wachtwoord in om door te gaan met de build (sudo)."
+
+#: functions.py:1479
 msgid "Authentication required"
 msgstr "Authenticatie vereist"
 
-#: functions.py:1472 preflight_gui.py:299
+#: functions.py:1480 preflight_gui.py:299
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: functions.py:1473
+#: functions.py:1481
 msgid "Authenticate"
 msgstr "Authenticeren"
 
-#: functions.py:1481
+#: functions.py:1489
 msgid "Enter your password"
 msgstr "Voer je wachtwoord in"
 

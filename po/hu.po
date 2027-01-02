@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-iso-builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:30+0100\n"
+"POT-Creation-Date: 2027-01-02 13:35+0100\n"
 "PO-Revision-Date: 2026-11-01 06:14+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -225,7 +225,7 @@ msgstr "── A fordítási mappa eltávolítása sikertelen (kilépési kód: 
 msgid "Remove failed (exit {code})"
 msgstr "Eltávolítás sikertelen (kilépési kód: {code})"
 
-#: build_gui.py:333 functions.py:1182 functions.py:1204
+#: build_gui.py:333 functions.py:1190 functions.py:1212
 msgid "Removed"
 msgstr "Eltávolítva"
 
@@ -286,7 +286,7 @@ msgstr ""
 "a Bluetoothot és az alapvető eszközöket, a többi opcionális csomagot pedig "
 "kihagyja. A következő oldalon továbbra is bármelyik csomag módosítható."
 
-#: configure_gui.py:89 functions.py:1041
+#: configure_gui.py:89 functions.py:1049
 msgid "NVIDIA driver"
 msgstr "NVIDIA illesztőprogram"
 
@@ -727,12 +727,12 @@ msgid_plural "Imported app list; {count} apps marked to add."
 msgstr[0] "Lista importálva; {count} alkalmazás kijelölve hozzáadásra."
 msgstr[1] "Lista importálva; {count} alkalmazás kijelölve hozzáadásra."
 
-#: functions.py:988
+#: functions.py:996
 #, python-brace-format
 msgid "Estimated ISO size: about {size} GB."
 msgstr "Becsült ISO-méret: kb. {size} GB."
 
-#: functions.py:989
+#: functions.py:997
 #, python-brace-format
 msgid ""
 "Estimated ISO size: about {size} GB ({saved} GB less than with every package "
@@ -741,84 +741,84 @@ msgstr ""
 "Becsült ISO-méret: kb. {size} GB ({saved} GB-tal kevesebb, mint ha minden "
 "csomag be van jelölve)."
 
-#: functions.py:1038
+#: functions.py:1046
 msgid "Editions"
 msgstr "Kiadások"
 
-#: functions.py:1039
+#: functions.py:1047
 msgid "Default session"
 msgstr "Alapértelmezett munkamenet"
 
-#: functions.py:1040
+#: functions.py:1048
 msgid "Kernel"
 msgstr "Kernel"
 
-#: functions.py:1182
+#: functions.py:1190
 msgid "Core"
 msgstr "Alap"
 
-#: functions.py:1182
+#: functions.py:1190
 msgid "Frozen"
 msgstr "Rögzített"
 
-#: functions.py:1183
+#: functions.py:1191
 msgid "Comes back"
 msgstr "Visszakerül"
 
-#: functions.py:1183
+#: functions.py:1191
 msgid "Pulled in"
 msgstr "Behúzva"
 
-#: functions.py:1184
+#: functions.py:1192
 msgid "Estimated ISO size"
 msgstr "Becsült ISO-méret"
 
-#: functions.py:1186
+#: functions.py:1194
 msgid "Search packages or reasons..."
 msgstr "Csomagok vagy okok keresése…"
 
-#: functions.py:1192
+#: functions.py:1200
 msgid "Kiro ISO build summary"
 msgstr "Kiro ISO build összegzés"
 
-#: functions.py:1193
+#: functions.py:1201
 msgid "What this build puts on the ISO, and why."
 msgstr "Mit tesz ez a build az ISO-ra, és miért."
 
-#: functions.py:1196
+#: functions.py:1204
 msgid "This build"
 msgstr "Ez a build"
 
-#: functions.py:1205
+#: functions.py:1213
 msgid ""
 "You unticked these and nothing else needs them, so they are not on the ISO."
 msgstr ""
 "Ezeket kijelölés nélkül hagytad, és semmi más nem igényli őket, így "
 "nincsenek az ISO-n."
 
-#: functions.py:1206
+#: functions.py:1214
 msgid "Nothing removed."
 msgstr "Semmi sincs eltávolítva."
 
-#: functions.py:1208
+#: functions.py:1216
 msgid "Comes back anyway"
 msgstr "Mégis visszakerül"
 
-#: functions.py:1209
+#: functions.py:1217
 msgid "You unticked these, but they still ship. The reason is on the right."
 msgstr ""
 "Ezeket kijelölés nélkül hagytad, de mégis rákerülnek. Az ok jobb oldalon "
 "látható."
 
-#: functions.py:1210
+#: functions.py:1218
 msgid "Every unticked package is really gone."
 msgstr "Minden kijelöletlen csomag tényleg eltűnt."
 
-#: functions.py:1214
+#: functions.py:1222
 msgid "Pulled in by your choices"
 msgstr "A választásaid által behúzva"
 
-#: functions.py:1215
+#: functions.py:1223
 msgid ""
 "Dependencies of your editions, add-ons and optional apps that the core alone "
 "would not bring."
@@ -826,11 +826,11 @@ msgstr ""
 "A kiadásaid, kiegészítőid és opcionális alkalmazásaid függőségei, amelyeket "
 "az alap egymagában nem hozna."
 
-#: functions.py:1218
+#: functions.py:1226
 msgid "Frozen, TIER 1"
 msgstr "Rögzített, TIER 1"
 
-#: functions.py:1219
+#: functions.py:1227
 msgid ""
 "Always ship. Removing any of these breaks the build, the live boot or the "
 "installer."
@@ -838,32 +838,36 @@ msgstr ""
 "Mindig rákerülnek. Bármelyik eltávolítása tönkreteszi a buildet, az élő "
 "indítást vagy a telepítőt."
 
-#: functions.py:1222
+#: functions.py:1230
 msgid "Core, TIER 2"
 msgstr "Alap, TIER 2"
 
-#: functions.py:1223
+#: functions.py:1231
 msgid "Always ship. The base of every Kiro system."
 msgstr "Mindig rákerülnek. Minden Kiro rendszer alapja."
 
-#: functions.py:1225
+#: functions.py:1233
 #, python-brace-format
 msgid "Generated {date} from {source}"
 msgstr "Készült: {date}, forrás: {source}"
 
-#: functions.py:1471
+#: functions.py:1424
+msgid "Enter your password to continue the build (sudo)."
+msgstr "Írd be a jelszavadat a build folytatásához (sudo)."
+
+#: functions.py:1479
 msgid "Authentication required"
 msgstr "Hitelesítés szükséges"
 
-#: functions.py:1472 preflight_gui.py:299
+#: functions.py:1480 preflight_gui.py:299
 msgid "Cancel"
 msgstr "Mégse"
 
-#: functions.py:1473
+#: functions.py:1481
 msgid "Authenticate"
 msgstr "Hitelesítés"
 
-#: functions.py:1481
+#: functions.py:1489
 msgid "Enter your password"
 msgstr "Írd be a jelszavadat"
 

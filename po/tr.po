@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kiro-iso-builder\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 05:30+0100\n"
+"POT-Creation-Date: 2027-01-02 13:35+0100\n"
 "PO-Revision-Date: 2026-11-01 06:14+0100\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: Kiro translations\n"
@@ -222,7 +222,7 @@ msgstr "── Derleme klasörü kaldırılamadı (çıkış kodu {code}) ──
 msgid "Remove failed (exit {code})"
 msgstr "Kaldırılamadı (çıkış kodu {code})"
 
-#: build_gui.py:333 functions.py:1182 functions.py:1204
+#: build_gui.py:333 functions.py:1190 functions.py:1212
 msgid "Removed"
 msgstr "Kaldırıldı"
 
@@ -283,7 +283,7 @@ msgstr ""
 "temel araçları içerir, diğer isteğe bağlı paketleri içermez. Sonraki sayfada "
 "yine de tüm paketleri değiştirebilirsiniz."
 
-#: configure_gui.py:89 functions.py:1041
+#: configure_gui.py:89 functions.py:1049
 msgid "NVIDIA driver"
 msgstr "NVIDIA sürücüsü"
 
@@ -715,12 +715,12 @@ msgid_plural "Imported app list; {count} apps marked to add."
 msgstr[0] "Liste içe aktarıldı; eklenecek {count} uygulama işaretlendi."
 msgstr[1] "Liste içe aktarıldı; eklenecek {count} uygulama işaretlendi."
 
-#: functions.py:988
+#: functions.py:996
 #, python-brace-format
 msgid "Estimated ISO size: about {size} GB."
 msgstr "Tahmini ISO boyutu: yaklaşık {size} GB."
 
-#: functions.py:989
+#: functions.py:997
 #, python-brace-format
 msgid ""
 "Estimated ISO size: about {size} GB ({saved} GB less than with every package "
@@ -729,84 +729,84 @@ msgstr ""
 "Tahmini ISO boyutu: yaklaşık {size} GB (tüm paketler işaretliyken olduğundan "
 "{saved} GB daha az)."
 
-#: functions.py:1038
+#: functions.py:1046
 msgid "Editions"
 msgstr "Sürümler"
 
-#: functions.py:1039
+#: functions.py:1047
 msgid "Default session"
 msgstr "Varsayılan oturum"
 
-#: functions.py:1040
+#: functions.py:1048
 msgid "Kernel"
 msgstr "Çekirdek"
 
-#: functions.py:1182
+#: functions.py:1190
 msgid "Core"
 msgstr "Temel"
 
-#: functions.py:1182
+#: functions.py:1190
 msgid "Frozen"
 msgstr "Sabit"
 
-#: functions.py:1183
+#: functions.py:1191
 msgid "Comes back"
 msgstr "Geri gelir"
 
-#: functions.py:1183
+#: functions.py:1191
 msgid "Pulled in"
 msgstr "Çekilen"
 
-#: functions.py:1184
+#: functions.py:1192
 msgid "Estimated ISO size"
 msgstr "Tahmini ISO boyutu"
 
-#: functions.py:1186
+#: functions.py:1194
 msgid "Search packages or reasons..."
 msgstr "Paket veya neden ara…"
 
-#: functions.py:1192
+#: functions.py:1200
 msgid "Kiro ISO build summary"
 msgstr "Kiro ISO derleme özeti"
 
-#: functions.py:1193
+#: functions.py:1201
 msgid "What this build puts on the ISO, and why."
 msgstr "Bu derlemenin ISO'ya ne koyduğu ve nedeni."
 
-#: functions.py:1196
+#: functions.py:1204
 msgid "This build"
 msgstr "Bu derleme"
 
-#: functions.py:1205
+#: functions.py:1213
 msgid ""
 "You unticked these and nothing else needs them, so they are not on the ISO."
 msgstr ""
 "Bunların işaretini kaldırdınız ve başka hiçbir şey onlara ihtiyaç duymuyor, "
 "bu yüzden ISO'da değiller."
 
-#: functions.py:1206
+#: functions.py:1214
 msgid "Nothing removed."
 msgstr "Hiçbir şey kaldırılmadı."
 
-#: functions.py:1208
+#: functions.py:1216
 msgid "Comes back anyway"
 msgstr "Yine de geri gelir"
 
-#: functions.py:1209
+#: functions.py:1217
 msgid "You unticked these, but they still ship. The reason is on the right."
 msgstr ""
 "Bunların işaretini kaldırdınız ama yine de ISO'ya giriyorlar. Neden sağda "
 "yazıyor."
 
-#: functions.py:1210
+#: functions.py:1218
 msgid "Every unticked package is really gone."
 msgstr "İşareti kaldırılan her paket gerçekten gitti."
 
-#: functions.py:1214
+#: functions.py:1222
 msgid "Pulled in by your choices"
 msgstr "Seçimlerinizin çektikleri"
 
-#: functions.py:1215
+#: functions.py:1223
 msgid ""
 "Dependencies of your editions, add-ons and optional apps that the core alone "
 "would not bring."
@@ -814,11 +814,11 @@ msgstr ""
 "Sürümlerinizin, eklentilerinizin ve isteğe bağlı uygulamalarınızın, temelin "
 "tek başına getirmeyeceği bağımlılıkları."
 
-#: functions.py:1218
+#: functions.py:1226
 msgid "Frozen, TIER 1"
 msgstr "Sabit, TIER 1"
 
-#: functions.py:1219
+#: functions.py:1227
 msgid ""
 "Always ship. Removing any of these breaks the build, the live boot or the "
 "installer."
@@ -826,32 +826,36 @@ msgstr ""
 "Her zaman dahil. Herhangi birini kaldırmak derlemeyi, canlı açılışı veya "
 "yükleyiciyi bozar."
 
-#: functions.py:1222
+#: functions.py:1230
 msgid "Core, TIER 2"
 msgstr "Temel, TIER 2"
 
-#: functions.py:1223
+#: functions.py:1231
 msgid "Always ship. The base of every Kiro system."
 msgstr "Her zaman dahil. Her Kiro sisteminin temeli."
 
-#: functions.py:1225
+#: functions.py:1233
 #, python-brace-format
 msgid "Generated {date} from {source}"
 msgstr "{date} tarihinde {source} kaynağından oluşturuldu"
 
-#: functions.py:1471
+#: functions.py:1424
+msgid "Enter your password to continue the build (sudo)."
+msgstr "Derlemeye devam etmek için parolanızı girin (sudo)."
+
+#: functions.py:1479
 msgid "Authentication required"
 msgstr "Kimlik doğrulama gerekli"
 
-#: functions.py:1472 preflight_gui.py:299
+#: functions.py:1480 preflight_gui.py:299
 msgid "Cancel"
 msgstr "İptal"
 
-#: functions.py:1473
+#: functions.py:1481
 msgid "Authenticate"
 msgstr "Kimlik doğrula"
 
-#: functions.py:1481
+#: functions.py:1489
 msgid "Enter your password"
 msgstr "Parolanızı girin"
 
